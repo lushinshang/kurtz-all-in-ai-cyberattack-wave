@@ -1,19 +1,19 @@
 【短版（200 字內）】
-美國接連發生大當機，是被駭了嗎？
+「我們是不是乾脆把服務離線？」
 
-CrowdStrike 執行長 George Kurtz 在 All-In 說：很大一部分是搶修補修出來的。
+CrowdStrike 執行長 Kurtz 說，他入行以來第一次被企業執行長這樣問。
 
-・AI 找弱點的速度，遠超過修補裝上去的速度。
-・企業只能二選一：趕著修可能弄壞系統，不修可能被入侵。
-・他說 AI 拉平了攻擊門檻，任何人都可能像國家級對手。
-・他說就算程式碼完美，還是會有入侵。
+美國接連大當機，大家都在問是不是被駭了。他在 All-In 的回答：很大一部分是搶修補修出來的。
 
-他賣的是防禦產品；導讀另列六處對不上公開紀錄的說法。
+🔍 AI 找弱點的速度，遠超過修補裝上去的速度。
+⚖️ 趕著修可能弄壞系統，不修可能被入侵。
+🚪 他說就算程式碼完美，還是會有入侵。
 
-AI 整理，未經人工逐句校稿。
+講得再有道理，別忘了他賣防禦產品（笑～）。
+
 
 影片（英文）：https://www.youtube.com/watch?v=o6KIjtkRdOI
-導讀＋影片：https://lushinshang.github.io/kurtz-all-in-ai-cyberattack-wave/
+AI導讀：https://lushinshang.github.io/kurtz-all-in-ai-cyberattack-wave/
 
 【長版】
 2026 年 11 月中旬，美國接連發生大型服務當機（CrowdStrike 的投影片寫的是六天六起），是被駭了嗎？
