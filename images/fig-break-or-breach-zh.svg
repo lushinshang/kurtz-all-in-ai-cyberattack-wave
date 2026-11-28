@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif">
+<title>修補的兩難：趕著修補，或先不修（示意）</title>
+<desc>依 Kurtz 的說法畫的概念示意，不是量測。最上方是 break or breach，中間寫修補窗口被壓縮。從這裡分出兩條路：左邊是趕著修補，可能把系統弄壞；右邊是先不修，可能被入侵。兩條路中間寫著或。</desc>
+<rect width="960" height="540" fill="#f9f7f4" data-ignore="1"/>
+<rect x="40" y="36" width="170" height="40" rx="20" fill="#f3e8d0" stroke="#b07a1e" stroke-width="2"/>
+<text x="125" y="63" font-size="19" fill="#1f2430" text-anchor="middle">Kurtz 的說法</text>
+<text x="480" y="100" font-size="40" fill="#1f2430" font-weight="700" text-anchor="middle">break or breach</text>
+<rect x="350" y="130" width="260" height="58" rx="14" fill="#f3e8d0" stroke="#b07a1e" stroke-width="2.5"/>
+<text x="480.0" y="168.1" font-size="26" fill="#1f2430" font-weight="700" text-anchor="middle">修補窗口被壓縮</text>
+<path d="M480 188 V218 H225 V250" fill="none" stroke="#5c6370" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M480 188 V218 H735 V250" fill="none" stroke="#5c6370" stroke-width="3.5" stroke-linejoin="round"/>
+<line x1="225.0" y1="236.0" x2="225.0" y2="242.0" stroke="#5c6370" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M225.0 256.0 L217.0 242.0 L233.0 242.0 Z" fill="#5c6370"/>
+<line x1="735.0" y1="236.0" x2="735.0" y2="242.0" stroke="#5c6370" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M735.0 256.0 L727.0 242.0 L743.0 242.0 Z" fill="#5c6370"/>
+<rect x="60" y="256" width="330" height="84" rx="14" fill="#e3ecf3" stroke="#2c5a80" stroke-width="2.5"/>
+<text x="225.0" y="308.5" font-size="30" fill="#1f2430" font-weight="700" text-anchor="middle">趕著修補</text>
+<line x1="225.0" y1="340.0" x2="225.0" y2="382.0" stroke="#5c6370" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M225.0 396.0 L217.0 382.0 L233.0 382.0 Z" fill="#5c6370"/>
+<rect x="60" y="396" width="330" height="96" rx="14" fill="#f6e3e0" stroke="#b23a2e" stroke-width="2.5"/>
+<text x="225.0" y="454.5" font-size="30" fill="#1f2430" font-weight="700" text-anchor="middle">可能把系統弄壞</text>
+<rect x="570" y="256" width="330" height="84" rx="14" fill="#e3ecf3" stroke="#2c5a80" stroke-width="2.5"/>
+<text x="735.0" y="308.5" font-size="30" fill="#1f2430" font-weight="700" text-anchor="middle">先不修</text>
+<line x1="735.0" y1="340.0" x2="735.0" y2="382.0" stroke="#5c6370" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M735.0 396.0 L727.0 382.0 L743.0 382.0 Z" fill="#5c6370"/>
+<rect x="570" y="396" width="330" height="96" rx="14" fill="#f6e3e0" stroke="#b23a2e" stroke-width="2.5"/>
+<text x="735.0" y="454.5" font-size="30" fill="#1f2430" font-weight="700" text-anchor="middle">可能被入侵</text>
+<circle cx="480" cy="368" r="34" fill="#fffdfa" stroke="#b3ada3" stroke-width="2.5"/>
+<text x="480" y="379" font-size="32" fill="#1f2430" font-weight="700" text-anchor="middle">或</text>
+</svg>

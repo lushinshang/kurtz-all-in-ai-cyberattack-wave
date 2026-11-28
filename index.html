@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f7b6c%27/%3E%3Cpath d=%27M12 46 26 30l8 8 18-22%27 stroke=%27white%27 stroke-width=%277%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<title>連環當機是被駭了嗎？CrowdStrike 執行長 Kurtz 談 AI 與修補難題</title>
+<meta name="description" content="2026 年 11 月中旬，美國接連發生大型服務當機。CrowdStrike 執行長 George Kurtz 在 All-In 節目上說，這些當機很大一部分是大家搶著修補、修出問題；背後是 AI 讓弱點大量浮現，也讓攻擊的門檻大幅降低。本文整理他的論述，並附上他的說法和公開紀錄對不起來的幾處。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="連環當機是被駭了嗎？CrowdStrike 執行長 Kurtz 談 AI 與修補難題">
+<meta property="og:description" content="2026 年 11 月中旬，美國接連發生大型服務當機。CrowdStrike 執行長 George Kurtz 在 All-In 節目上說，這些當機很大一部分是大家搶著修補、修出問題；背後是 AI 讓弱點大量浮現，也讓攻擊的門檻大幅降低。本文整理他的論述，並附上他的說法和公開紀錄對不起來的幾處。">
+<meta property="og:image" content="https://lushinshang.github.io/kurtz-all-in-ai-cyberattack-wave/images/og-hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="封面示意圖：一片方格代表許多系統，有些亮著藍光、有些熄成灰色、幾格亮紅色；下方一排排赭黃色小方塊越排越長。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="連環當機是被駭了嗎？CrowdStrike 執行長 Kurtz 談 AI 與修補難題">
+<meta name="twitter:description" content="2026 年 11 月中旬，美國接連發生大型服務當機。CrowdStrike 執行長 George Kurtz 在 All-In 節目上說，這些當機很大一部分是大家搶著修補、修出問題；背後是 AI 讓弱點大量浮現，也讓攻擊的門檻大幅降低。本文整理他的論述，並附上他的說法和公開紀錄對不起來的幾處。">
+<meta name="twitter:image" content="https://lushinshang.github.io/kurtz-all-in-ai-cyberattack-wave/images/og-hero.jpg">
+<meta property="og:url" content="https://lushinshang.github.io/kurtz-all-in-ai-cyberattack-wave/">
+<style>
+:root{
+  --bg:#f9f7f4; --surface:#fffdf9; --ink:#1a1a1a; --muted:#5f5b54; --line:#e4dfd6;
+  --accent:#0f7b6c; --accent-ink:#0b5c51; --note:#f0ebe1; --code:#ece6d8; --link:#1f5f99;
+  --card:#fff6e8; --card-line:#e8c99a; --shadow:0 6px 24px rgba(40,30,10,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1b1a18; --surface:#26241f; --ink:#ece8de; --muted:#aaa497; --line:#3a3730;
+    --accent:#4fc1ad; --accent-ink:#7fd6c6; --note:#2f2c25; --code:#33302a; --link:#8fbde8;
+    --card:#2d2820; --card-line:#5b4a30; --shadow:0 6px 24px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+  font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:#fff;padding:8px 14px;z-index:300}
+.skip:focus{left:8px;top:8px}
+nav.toc{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc ul{list-style:none;margin:0 auto;padding:0 16px;max-width:1120px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  white-space:nowrap;-webkit-overflow-scrolling:touch;min-height:52px;align-items:center}
+nav.toc ul::-webkit-scrollbar{display:none}
+nav.toc a{display:inline-block;padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;min-height:36px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--note);color:var(--ink)}
+a{color:var(--link);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.page{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+header.hero{padding:56px 0 8px;text-align:center}
+.eyebrow{margin:0 0 8px;color:var(--accent-ink);font-weight:700;letter-spacing:0;font-size:14px}
+h1{margin:0 auto 14px;max-width:820px;font-size:clamp(1.7rem,1.2rem + 2vw,2.6rem);line-height:1.3;text-wrap:balance}
+.byline{margin:0 0 6px;color:var(--muted);font-size:14px}
+.video-link{margin:0 0 28px;font-size:14px}
+figure{margin:32px 0}
+figure img{display:block;width:100%;height:auto;aspect-ratio:var(--ar-d,16/9);object-fit:contain;border-radius:12px;
+  box-shadow:var(--shadow);background:var(--surface);cursor:zoom-in}
+@media (max-width:640px){figure picture img{aspect-ratio:var(--ar-m,9/16)}}
+@media (max-width:640px){figure.hero-figure picture img{max-width:300px;margin:0 auto}}
+figure.hero-figure{max-width:720px;margin-left:auto;margin-right:auto}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+p.figcap{margin:-18px auto 1.4em;text-align:center;font-size:14px;color:var(--muted)}
+figcaption{margin:10px auto 0;max-width:720px;font-size:14px;line-height:1.55;color:var(--muted);text-align:center}
+article{max-width:720px;margin:0 auto}
+article figure.section-figure{margin-left:50%;transform:translateX(-50%);width:min(860px,calc(100vw - 32px))}
+h2{margin:56px 0 12px;font-size:1.55rem;line-height:1.4;scroll-margin-top:72px;text-wrap:balance;
+  border-left:5px solid var(--accent);padding-left:14px;margin-left:-19px}
+h3{margin:36px 0 8px;font-size:1.2rem;line-height:1.45}
+p{margin:0 0 1.1em}
+ul,ol{margin:0 0 1.2em;padding-left:1.4em}
+li{margin:.35em 0}
+strong{font-weight:700}
+code{background:var(--code);padding:.1em .4em;border-radius:5px;font:0.9em ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
+section.summary-card{background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:6px 22px 10px;margin:24px 0 8px;box-shadow:var(--shadow)}
+section.summary-card h2{margin:14px 0 8px;font-size:1.2rem;border-left:0;padding-left:0;margin-left:0}
+section.summary-card p{margin:0 0 .8em;font-size:16.5px}
+ol.takeaways{padding-left:1.6em}
+ol.takeaways li{margin:.8em 0;padding-left:.2em}
+ol.takeaways li::marker{color:var(--accent-ink);font-weight:700}
+ul.sources li{overflow-wrap:anywhere}
+aside.note{background:var(--note);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin:0 0 1.6em;font-size:15px;color:var(--ink)}
+aside.note p,aside.note ul{margin:0 0 .6em}
+aside.note ul{padding-left:1.3em}
+figure.diagram{margin:28px 0}
+.mermaid-scroll{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;-webkit-overflow-scrolling:touch}
+.mermaid-scroll pre{margin:0;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;color:var(--ink)}
+.mermaid-scroll svg{display:block;margin:0 auto;height:auto;max-width:100%}
+.table-scroll{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.table-scroll table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px;line-height:1.55}
+.table-scroll th,.table-scroll td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.table-scroll th{background:var(--note);font-weight:700}
+.table-scroll tr:last-child td{border-bottom:0}
+.table-scroll td.k{font-weight:600;white-space:nowrap}
+.table-scroll td.nw{white-space:nowrap}
+.table-scroll.wide{margin-left:50%;transform:translateX(-50%);width:min(1040px,calc(100vw - 32px))}
+@media (max-width:640px){.table-scroll.wide{margin-left:0;transform:none;width:auto}}
+@media (max-width:640px){
+  .table-scroll{overflow-x:visible}
+  .table-scroll table{min-width:0}
+  .table-scroll thead{position:absolute;left:-9999px}
+  .table-scroll tr,.table-scroll td{display:block}
+  .table-scroll tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .table-scroll tr:last-child{border-bottom:0}
+  .table-scroll td{padding:2px 0;border:0}
+  .table-scroll td.k{color:var(--accent-ink);white-space:normal}
+  .table-scroll td.nw{white-space:normal}
+  .table-scroll td::before{content:attr(data-label) "：";font-weight:700;color:var(--muted);font-size:13px}
+}
+
+p.lede{margin:0 auto 10px;max-width:760px;color:var(--muted);font-size:16px;line-height:1.65}
+footer{max-width:720px;margin:64px auto 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.lightbox{display:none;position:fixed;inset:0;z-index:200;background:rgba(20,18,14,.9);align-items:center;justify-content:center;padding:24px}
+.lightbox.is-open{display:flex}
+.lightbox img{max-width:96vw;max-height:90vh;width:auto;height:auto;border-radius:8px;box-shadow:0 12px 48px rgba(0,0,0,.5);background:#fff}
+.lightbox button{position:absolute;top:14px;right:14px;min-width:44px;min-height:44px;padding:8px 14px;border:0;border-radius:999px;
+  background:#fff;color:#222;font-size:15px;cursor:pointer}
+@media (max-width:760px){
+  h2{margin-left:0;border-left:0;padding-left:0;border-top:3px solid var(--accent);padding-top:10px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .page{padding:0 16px 64px}
+  header.hero{padding-top:36px}
+  h2{font-size:1.35rem}
+  section.summary-card{padding:4px 16px 8px}
+}
+</style>
+<style data-theme>
+/* theme: custom */
+:root{--bg:#f9f7f4;--surface:#fffdf9;--ink:#1a1a1a;--muted:#5f5b54;--line:#e4dfd6;--accent:#a3352a;--accent-ink:#8a2a21;--note:#f0ebe1;--code:#ece6d8;--link:#1f5f99;--card:#fff6e8;--card-line:#e8c99a;--shadow:0 6px 24px rgba(40,30,10,.08);--th-signal:var(--accent);--th-on-accent:#ffffff;--th-h1-size:clamp(1.8rem,1.15rem + 2.6vw,3rem);--th-h1-weight:800;--th-h1-spacing:-0.01em;--th-h1-line:1.25;}
+@media (prefers-color-scheme: dark){:root{--bg:#1b1a18;--surface:#26241f;--ink:#ece8de;--muted:#aaa497;--line:#3a3730;--accent:#e58a7d;--accent-ink:#f2a79c;--note:#2f2c25;--code:#33302a;--link:#8fbde8;--card:#2d2820;--card-line:#5b4a30;--shadow:0 6px 24px rgba(0,0,0,.35);--th-signal:var(--accent);--th-on-accent:#111111;}}
+.skip{color:var(--th-on-accent)}
+h1{word-break:keep-all;overflow-wrap:anywhere;font-size:var(--th-h1-size);font-weight:var(--th-h1-weight);letter-spacing:var(--th-h1-spacing);line-height:var(--th-h1-line);}
+</style>
+<style data-polish>
+/* 摘要卡片內的圖不要超出卡片（預設 section-figure 會放寬到 860px 並以 transform 置中） */
+.summary-card figure.section-figure{margin:18px 0 6px;transform:none;width:100%}
+
+/* ===== 沿用前一篇導讀經版面審查後的樣式，依本篇調整（只管外觀與互動，不改內容） ===== */
+
+/* 色彩：強調色取自示意圖的磚紅（theme tokens） */
+:root{color-scheme:light dark;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+/* 開場與標題階層 */
+body{font-variant-numeric:tabular-nums;line-break:strict}
+header.hero{padding:clamp(40px,7vw,84px) 0 12px}
+.eyebrow{letter-spacing:.18em;font-size:12.5px;margin-bottom:14px}
+p.lede{text-wrap:balance}
+.byline{font-family:var(--mono);font-size:12.5px;letter-spacing:.02em}
+.nowrap-date{white-space:nowrap}
+article{counter-reset:sec}
+article h2{counter-increment:sec}
+article h2::before{content:counter(sec,decimal-leading-zero);display:block;font:600 12px/1 var(--mono);letter-spacing:.14em;color:var(--accent-ink);margin-bottom:8px}
+@media (max-width:640px){h1,h2{text-wrap:pretty}}
+
+/* 製作聲明：保留在原位，視覺降為註記，把強調樣式留給正文的重點引言 */
+article > aside.note:first-of-type{background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:14px;color:var(--muted)}
+article > aside.note:first-of-type p{margin:0}
+article > aside.note:first-of-type + p{font-size:14.5px;color:var(--muted);padding-bottom:22px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+
+/* 連結與時間戳 */
+article a{text-decoration-thickness:1px;text-underline-offset:.24em;text-decoration-color:color-mix(in srgb,var(--link) 45%,transparent);transition:text-decoration-color .18s ease,background-color .18s ease}
+article a:hover{text-decoration-color:var(--link)}
+a.ts-pill{display:inline;padding:1px 7px;margin:0;border-radius:999px;background:color-mix(in srgb,var(--link) 11%,transparent);font:600 .8em/1.6 var(--mono);text-decoration:none;white-space:nowrap}
+a.ts-pill:hover{background:color-mix(in srgb,var(--link) 22%,transparent)}
+ul.sources li{margin:.6em 0}
+
+/* 圖：細框、封面與內文圖同寬、放大提示、滑過微浮起 */
+figure img{border:1px solid color-mix(in srgb,var(--line) 85%,transparent);transition:translate .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease}
+@media (min-width:920px){
+  figure.hero-figure{max-width:none;width:min(860px,calc(100vw - 48px));margin-left:calc((100% - min(860px,100vw - 48px)) / 2)}
+}
+figure picture{display:block;position:relative}
+@media (hover:hover){
+  figure img:hover{translate:0 -2px;box-shadow:0 12px 32px rgba(40,30,10,.14)}
+  figure picture::after{content:"放大 ⤢";position:absolute;right:12px;top:12px;padding:3px 10px;border-radius:999px;font-size:12px;line-height:1.5;background:color-mix(in srgb,var(--ink) 78%,transparent);color:var(--bg);opacity:0;pointer-events:none;transition:opacity .2s ease}
+  figure:hover picture::after,figure:focus-within picture::after{opacity:.92}
+}
+@media (hover:none){figure figcaption::after{content:"（點圖可放大）";white-space:nowrap}}
+html.js-reveal figure.section-figure:not(.is-in){opacity:0;translate:0 14px}
+html.js-reveal figure.section-figure{transition:opacity .6s ease,translate .6s cubic-bezier(.22,1,.36,1)}
+
+/* 深色模式：示意圖原本是整塊米白，改為反相後轉回色相，保留磚紅、藍、赭黃 */
+@media (prefers-color-scheme: dark){
+  figure img[src$=".svg"],.lightbox img[src$=".svg"]{filter:invert(.9) hue-rotate(180deg) saturate(1.15);background:#e6e2da;box-shadow:none;border-color:transparent}
+  figure img[src$=".png"],figure img[src$=".webp"],.lightbox img[src$=".png"],.lightbox img[src$=".webp"]{filter:brightness(.86) contrast(1.04)}
+  figure img:hover{box-shadow:none}
+}
+
+/* 摘要卡片：拉開內距，內層不再疊陰影；修正手機版卡片標題多出的頂線 */
+section.summary-card{padding:20px 24px 22px;border-radius:16px;box-shadow:none}
+section.summary-card h2{border-top:0;padding-top:0;margin-top:0}
+section.summary-card .table-scroll{border-radius:10px;border-color:color-mix(in srgb,var(--card-line) 70%,transparent)}
+section.summary-card figure img{box-shadow:none;border-radius:10px;border-color:color-mix(in srgb,var(--card-line) 65%,transparent)}
+@media (max-width:640px){section.summary-card{padding:16px}}
+
+/* 表格第一欄要有層級（模板的 .k 樣式沒有對到這頁的 class） */
+.table-scroll td:first-child{font-weight:700;color:var(--accent-ink)}
+@media (max-width:640px){
+  .table-scroll td:first-child{font-size:16px;padding-bottom:6px;margin-bottom:6px;border-bottom:1px dashed var(--line)}
+  .table-scroll td:first-child::before{display:none}
+  .table-scroll td + td{padding:3px 0}
+}
+
+/* 導覽：閱讀進度、目前章節、手機邊緣淡出與觸控高度、寬螢幕改左側目錄 */
+nav.toc::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:var(--read-progress,0%);background:var(--accent);pointer-events:none}
+nav.toc a{transition:background-color .18s ease,color .18s ease}
+nav.toc a[aria-current="location"]{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent-ink);font-weight:700}
+@media (max-width:899px){
+  nav.toc ul{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 40px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 40px),transparent 100%);padding-right:36px;min-height:56px}
+  nav.toc a{display:inline-flex;align-items:center;min-height:44px;padding:0 13px}
+}
+@media (min-width:900px) and (max-width:1339px){nav.toc ul{justify-content:center}}
+@media (min-width:1340px){
+  nav.toc{position:fixed;top:104px;left:28px;width:176px;background:transparent;backdrop-filter:none;border-bottom:0}
+  nav.toc::after{position:fixed;top:0;left:0;bottom:auto;height:3px}
+  nav.toc ul{flex-direction:column;align-items:stretch;gap:2px;padding:0 0 0 12px;border-left:1px solid var(--line);overflow-x:hidden;overflow-y:auto;max-height:calc(100vh - 128px);min-height:0;white-space:normal;scrollbar-width:thin}
+  nav.toc a{display:block;padding:6px 10px;border-radius:6px;font-size:13.5px;min-height:32px}
+  h2{scroll-margin-top:28px}
+}
+
+/* 放大檢視：淡入、圖說、前後張 */
+.lightbox{display:flex;flex-direction:column;gap:12px;opacity:0;visibility:hidden;pointer-events:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);background:rgba(16,15,13,.92);transition:opacity .22s ease,visibility 0s linear .22s}
+.lightbox.is-open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s ease,visibility 0s}
+.lightbox{padding-top:68px}
+.lightbox img{max-height:min(76vh,calc(100vh - 200px));scale:.97;transition:scale .26s cubic-bezier(.22,1,.36,1)}
+.lightbox.is-open img{scale:1}
+.lightbox-cap{max-width:720px;margin:0;color:#e5e0d5;font-size:14px;line-height:1.55;text-align:center}
+.lightbox-nav{display:flex;align-items:center;gap:14px;color:#c7c1b5;font:13px/1 var(--mono)}
+.lightbox .lightbox-nav button{position:static;min-width:44px;min-height:44px;padding:0 14px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.24);font-size:14px}
+.lightbox .lightbox-nav button:hover{background:rgba(255,255,255,.26)}
+
+/* 「可以馬上試的事」：可勾選的清單，記錄只存在讀者自己的瀏覽器 */
+ol.action-list{list-style:none;padding-left:0}
+ol.action-list li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin:10px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;transition:border-color .2s ease,opacity .2s ease}
+ol.action-list li.is-done{color:var(--muted);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+ol.action-list input[type="checkbox"]{width:22px;height:22px;margin:3px 0 0;flex:0 0 auto;accent-color:var(--accent);cursor:pointer}
+ol.action-list label{cursor:pointer;flex:1 1 auto;min-width:0}
+p.action-status{margin:-2px 0 1.4em;font-size:13.5px;color:var(--muted)}
+
+/* 浮動工具列：往回捲時才出現，避免遮住正在讀的內文 */
+.float-dock{position:fixed;right:18px;bottom:18px;z-index:90;display:flex;gap:4px;align-items:center;padding:5px;border-radius:999px;background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:var(--shadow);opacity:0;visibility:hidden;translate:0 10px;transition:opacity .2s ease,visibility .2s ease,translate .2s ease}
+.float-dock.is-shown{opacity:1;visibility:visible;translate:0 0}
+.float-dock a,.float-dock button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 13px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;text-decoration:none;cursor:pointer;transition:background-color .18s ease}
+.float-dock a:hover,.float-dock button:hover{background:var(--note)}
+@media (max-width:640px){.float-dock{right:12px;bottom:12px}.float-dock a{padding:0 10px;font-size:13px}}
+
+/* 頁尾收束 */
+footer{margin-top:72px;padding:20px 0 0;border-top:2px solid var(--accent)}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<nav class="toc" aria-label="章節導覽"><ul><li><a href="#sec-1" title="先看重點">重點</a></li><li><a href="#sec-2" title="當機和搶修補的關係：break or breach">修補兩難</a></li><li><a href="#sec-3" title="為什麼突然要搶：弱點暴增，還能串起來">弱點暴增</a></li><li><a href="#sec-4" title="門檻塌下來：任何人都可能像國家級對手">門檻</a></li><li><a href="#sec-5" title="ARTEX：他說的 3 小時">ARTEX</a></li><li><a href="#sec-6" title="能登入，何必闖入">登入</a></li><li><a href="#sec-7" title="修完就安全了嗎">修完之後</a></li><li><a href="#sec-8" title="講者說法與公開紀錄的落差">落差</a></li><li><a href="#sec-9" title="讀這場訪談要記得的限制">限制</a></li><li><a href="#sec-10" title="可以馬上做的事">行動</a></li><li><a href="#sec-11" title="製作說明：這篇導讀由 AI 模型完成">製作說明</a></li><li><a href="#sec-12" title="來源清單">來源</a></li></ul></nav>
+<div class="page">
+<header class="hero">
+<p class="eyebrow">深度導讀</p>
+<h1>連環當機是被駭了嗎？CrowdStrike 執行長 Kurtz 談 AI 與修補難題</h1>
+<p class="lede">All-In 訪談：Jason Calacanis 訪 CrowdStrike 執行長 George Kurtz（2026-11-24 上傳，53 分鐘）</p>
+<p class="byline">整理：2026-11-28　資料截至 2026-11-28</p>
+</header>
+<main id="main"><article>
+<figure class="hero-figure"><picture><source media="(max-width: 640px)" srcset="images/hero-zh-mobile.svg"><img src="images/hero-zh.svg" alt="抽象封面示意圖：一片方格代表許多系統，左側亮著藍光，越往右越多熄成灰色，幾格亮著紅色警示；下方赭黃色小方塊堆成一支隊伍，代表排隊等著修補的工作。" width="960" height="540" loading="eager" style="--ar-d:960/540;--ar-m:720/720" tabindex="0" role="button" aria-label="放大圖片：抽象封面示意圖：一片方格代表許多系統，左側亮著藍光，越往右越多熄成灰色，幾格亮著紅色警示；下方赭黃色小方塊堆成一支隊伍，代表排隊等著修補的工作。"></picture><figcaption>本文製作的抽象示意圖，不是影片畫面；格子與方塊的數量不代表任何實際數據。</figcaption></figure>
+<aside class="note"><p>本導讀的分析與撰稿由 AI 模型完成，不是人類分析，也沒有經過人工逐句校稿，見〈製作說明〉。</p></aside>
+<p>英文字幕是 YouTube 機器字幕，經 AI 聽音校對，沒有經過人工逐句校對；引言的中文是 AI 翻譯。直接引言附影片時間戳，可以點開對照原音。全文中譯見<a href="translation-zh.html">全文譯本</a>，中英對照可用<a href="player.html">字幕同步播放器</a>。</p>
+<p>六天，六起重大當機。這是 CrowdStrike 在節目上放的一張投影片寫的，時間是 2026 年 11 月 12 日到 17 日。CrowdStrike 是美國的資安公司，賣企業用的防護軟體，2024 年也曾因自家一次更新造成全球當機；這集 All-In（幾位矽谷投資人主持的 podcast）由 Jason Calacanis 訪問它的執行長 George Kurtz。Calacanis 一開場就說晚間新聞天天在談，問一般美國人到底該不該擔心（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=56s" target="_blank" rel="noopener noreferrer">00:56</a>），接著點名 FAA、Chase、United、Apple（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=154s" target="_blank" rel="noopener noreferrer">02:34</a>、<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=161s" target="_blank" rel="noopener noreferrer">02:41</a>）。</p>
+<p>Kurtz 說，過去幾週他的手機被打爆，每個人都在問：又一起當機，是網路攻擊嗎？彼此有關聯嗎？他沒有直接回答是或不是。他先說這件事得正視，「對，這非常嚴重」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=122s" target="_blank" rel="noopener noreferrer">02:02</a>），也該擔心，但他想先拆解外面到底是什麼情況。他接下來花很多時間解釋的，是這幾起當機背後的局面：他說找弱點、寫修補程式都以指數速度在跑，卡住的是把修補裝上去；企業被逼著趕工，趕工本身就可能把系統弄壞。用他的話說，「環境變動得太快，弱點被找到的速度也太快、數量太大，企業和政府都很難跟上」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=138s" target="_blank" rel="noopener noreferrer">02:18</a>）。</p>
+<p>下面先講他怎麼看這幾起當機，再講弱點為什麼忽然多到修不完、攻擊門檻怎麼被 AI 拉低，接著是攻擊框架 ARTEX 和直接登入的手法，最後是他認為修完也不會安全的理由。主持人講了將近一半的話，下文會寫清楚哪句是誰說的；他的說法和公開紀錄對不起來的地方，集中在後面一節。</p>
+<section class="summary-card" aria-labelledby="sec-1">
+<h2 id="sec-1">先看重點</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格（可左右捲動）"><table><thead><tr><th scope="col">主題</th><th scope="col">Kurtz 怎麼說</th><th scope="col">讀的時候要知道</th></tr></thead><tbody><tr><td class="k" data-label="主題">連環當機</td><td data-label="Kurtz 怎麼說">很大一部分是大家發現問題、趕著修補、結果出錯（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1472s" target="_blank" rel="noopener noreferrer">24:32</a>）</td><td data-label="讀的時候要知道">主持人進一步假設六起都是修補造成；Kurtz 沒有逐起確認</td></tr><tr><td class="k" data-label="主題">弱點暴增</td><td data-label="Kurtz 怎麼說">今年找到的 CVE（公開登記的弱點編號）佔歷來的 25%（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1027s" target="_blank" rel="noopener noreferrer">17:07</a>），而且每個月都在翻倍（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1071s" target="_blank" rel="noopener noreferrer">17:51</a>）</td><td data-label="讀的時候要知道">25% 對得上官方統計，每月翻倍對不上</td></tr><tr><td class="k" data-label="主題">弱點串接</td><td data-label="Kurtz 怎麼說">AI 能把一堆低風險弱點串成可以遠端控制系統的高風險弱點（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1284s" target="_blank" rel="noopener noreferrer">21:24</a>）</td><td data-label="讀的時候要知道">概念說明，沒有給比例</td></tr><tr><td class="k" data-label="主題">攻擊門檻</td><td data-label="Kurtz 怎麼說">有了 agent（能自己用工具、一步步把任務做完的 AI 程式），國家級能力一路普及到最底層（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=671s" target="_blank" rel="noopener noreferrer">11:11</a>）</td><td data-label="讀的時候要知道">這是他的比喻，不是量測結果</td></tr><tr><td class="k" data-label="主題">ARTEX</td><td data-label="Kurtz 怎麼說">開源的 AI 攻擊框架，他說不到 3 小時就能攻陷一家公司（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1909s" target="_blank" rel="noopener noreferrer">31:49</a>）</td><td data-label="讀的時候要知道">3 小時是他的說法，投影片寫的範圍比較窄</td></tr><tr><td class="k" data-label="主題">登入比闖入容易</td><td data-label="Kurtz 怎麼說">偷走登入後的通行證（session token），就不必再過多因素驗證（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2695s" target="_blank" rel="noopener noreferrer">44:55</a>）；北韓 IT 工作者乾脆直接被錄用</td><td data-label="讀的時候要知道">偷通行證是公開已知的手法</td></tr><tr><td class="k" data-label="主題">修完就安全了嗎</td><td data-label="Kurtz 怎麼說">就算程式碼完美，還是會有入侵（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=3051s" target="_blank" rel="noopener noreferrer">50:51</a>）</td><td data-label="讀的時候要知道">他沒有說修補沒用</td></tr></tbody></table></div>
+</section>
+<h2 id="sec-2">當機和搶修補的關係：break or breach</h2>
+<p>把話題帶到修補的是主持人。Calacanis 說他早年做 IT 時，技術債（為了趕功能先擱著、遲早要還的舊問題）總是排在後面，而系統升級、修補的時候，就是東西壞掉的時候。他問：現在新聞上這些當機，有多少是修補和維護引發的停機，有多少是真正的攻擊（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1374s" target="_blank" rel="noopener noreferrer">22:54</a>）？</p>
+<p>Kurtz 說主持人說到重點了：推出修補程式（廠商針對弱點發布的更新），本來就很有可能出問題（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1388s" target="_blank" rel="noopener noreferrer">23:08</a>）。他把眼前的處境叫作 break or breach：要嘛修補時把東西弄壞，要嘛不修、被人闖進來。</p>
+<p>為什麼現在特別嚴重？他說以前 Microsoft 發布修補，企業有 30 天跑完部署前的各種流程，現在這段空檔幾乎被壓沒了，大家只能搶著修。他舉 PHP 和那週剛公布的 Java 弱點為例，後者應是 CISA 在 11 月 17 日通報的 Java 重大弱點（<a href="https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4332a87" target="_blank" rel="noopener noreferrer">CISA 通報</a>）。企業只能選：用機器的速度趕著修，可能把東西弄壞；或者不修，冒著被入侵的風險（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1424s" target="_blank" rel="noopener noreferrer">23:44</a>）。</p>
+<figure class="section-figure"><picture><source media="(max-width: 640px)" srcset="images/fig-break-or-breach-zh-mobile.svg"><img src="images/fig-break-or-breach-zh.svg" alt="示意圖：標題 break or breach。修補窗口被壓縮之後有兩條路：一條是趕著修補，可能把系統弄壞；另一條是先不修，可能被入侵。圖上標示這是 Kurtz 的說法。" width="960" height="540" loading="lazy" style="--ar-d:960/540;--ar-m:540/720" tabindex="0" role="button" aria-label="放大圖片：示意圖：標題 break or breach。修補窗口被壓縮之後有兩條路：一條是趕著修補，可能把系統弄壞；另一條是先不修，可能被入侵。圖上標示這是 Kurtz 的說法。"></picture><figcaption>本文依 Kurtz 在 23:08–24:05 的說法畫的概念示意。他的投影片上另有兩個數字，是 CrowdStrike 自己的說法，見下文。</figcaption></figure>
+<p>他在節目上放的投影片就畫成這個兩難：左邊是以機器速度修補，寫著六天六起重大當機；右邊是維持暴露，寫著 2026 年新弱點平均不到 24 小時就被利用。</p>
+<p>Kurtz 說，他職業生涯裡第一次遇到執行長打電話來問：「我們是不是乾脆把服務離線？」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1445s" target="_blank" rel="noopener noreferrer">24:05</a>）而且是服務全世界的那項服務。企業以前會自豪地說自己是五個九（99.999% 的時間都在線上），絕不停機；現在則是「如果無法及時修補，如果無法落實緩解措施，他們就會將它停機」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1658s" target="_blank" rel="noopener noreferrer">27:38</a>）。</p>
+<p>至於這波當機，他說可以依公開資訊判斷，他也跟許多受影響的組織談過，「但很大一部分主要還是大家發現了問題、大家部署修補程式，結果卻不如預期」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1472s" target="_blank" rel="noopener noreferrer">24:32</a>）。<strong>他說大家的出發點都是好的，只是修補程式實在太多。</strong>整個產業正在為過去 25、30 年累積的技術債買單，「帳單現在到期了」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1527s" target="_blank" rel="noopener noreferrer">25:27</a>）。</p>
+<aside class="note"><p>重點：Kurtz 說，找弱點、寫修補程式都以指數速度在跑，「但在部署修補程式時卻撞上了音障」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1506s" target="_blank" rel="noopener noreferrer">25:06</a>）。</p></aside>
+<p>主持人把話講得更滿。Calacanis 說，這給了 IT 團隊理由，可以理直氣壯排定週日停機；如果這些受矚目的當機「6 起裡有 6 起」是修補造成，團隊更站得住腳（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1626s" target="_blank" rel="noopener noreferrer">27:06</a>）。Kurtz 沒有逐起確認，他接的是：步調太快，企業寧可承受一些停機（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1645s" target="_blank" rel="noopener noreferrer">27:25</a>）。</p>
+<p>Microsoft Teams 與 Outlook 那次也要分清楚。Calacanis 描述那次大當機：伺服器出問題、切換到備援機（容錯移轉）之後錯誤連鎖擴散，「這裡沒有駭客入侵」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1772s" target="_blank" rel="noopener noreferrer">29:32</a>），只是基礎架構的問題，並問事後檢討是不是這個方向。Kurtz 回「事後檢討是這麼說的」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1781s" target="_blank" rel="noopener noreferrer">29:41</a>）；主持人追問他信不信，他說「我只能照單全收他們對外公布的說法」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1786s" target="_blank" rel="noopener noreferrer">29:46</a>）。</p>
+<p>常有人問他，這背後是不是 AI 在搞鬼。他說他的回答是有，「只不過不是你想的那種方式」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1799s" target="_blank" rel="noopener noreferrer">29:59</a>），是間接的影響：「因為現在有太多 AI 能夠實際去排查並找出這些問題，導致大家都在爭先恐後地把所有修補程式搞定」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1807s" target="_blank" rel="noopener noreferrer">30:07</a>）。Calacanis 再替聽眾換句話說：AI 找到該清理的東西，清理時出了連鎖錯誤，造成當機的是修補工作，不是攻擊（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1839s" target="_blank" rel="noopener noreferrer">30:39</a>）。Kurtz 回「完全正確」，又帶回 break or breach（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1843s" target="_blank" rel="noopener noreferrer">30:43</a>）。</p>
+<p>他也看到另一面。不少客戶跟他說，這會變成催化劑，他們早就一直在說得現代化了。雲端原生的公司更新範本、重開臨時的工作負載就修補好了；金融、關鍵基礎設施、醫療老舊系統太多，得先現代化，修補週期才可能快到幾乎即時。他說這也是業界的一個機會。</p>
+<h2 id="sec-3">為什麼突然要搶：弱點暴增，還能串起來</h2>
+<p>Kurtz 先替聽眾講了 CVE 是什麼，再放出一張 CVE 歷年數量圖，說它原本緩步往前，到了去年和今年突然「就呈現指數成長」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1019s" target="_blank" rel="noopener noreferrer">16:59</a>）。</p>
+<p>他的第一個數字是：「光是今年我們找到的 CVE，就佔了有 CVE 紀錄以來的 25%」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1027s" target="_blank" rel="noopener noreferrer">17:07</a>）。他說這波激增「真的是每個月都在翻倍」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1071s" target="_blank" rel="noopener noreferrer">17:51</a>），後來又說十月對十月增加 300%（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1244s" target="_blank" rel="noopener noreferrer">20:44</a>）。主持人唸投影片時，把 17,000 說成 2026 年到目前為止的數量（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1082s" target="_blank" rel="noopener noreferrer">18:02</a>），Kurtz 後來也用這個數字形容今年找到的量（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1192s" target="_blank" rel="noopener noreferrer">19:52</a>）。<strong>25% 和十月的年增，對得上美國國家弱點資料庫（NVD）的官方統計</strong>（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=1" target="_blank" rel="noopener noreferrer">NVD API</a>）；每月翻倍和 17,000 則對不上，見後面的落差一節。這些都是當年發布的數量，不等於當年才被發現。</p>
+<figure class="section-figure"><picture><source media="(max-width: 640px)" srcset="images/fig-cve-monthly-zh-mobile.svg"><img src="images/fig-cve-monthly-zh.svg" alt="長條圖：NVD 每月發布的 CVE 數。2025 年 10 月 4,389；2026 年 7 月 9,919，8 月 12,719，9 月 15,074，10 月 17,481；兩個年份之間的月份沒有畫。資料來自 NVD，2026-11-28 查詢。" width="960" height="540" loading="lazy" style="--ar-d:960/540;--ar-m:540/720" tabindex="0" role="button" aria-label="放大圖片：長條圖：NVD 每月發布的 CVE 數。2025 年 10 月 4,389；2026 年 7 月 9,919，8 月 12,719，9 月 15,074，10 月 17,481；兩個年份之間的月份沒有畫。資料來自 NVD，2026-11-28 查詢。"></picture><figcaption>本文依 NVD 官方 API 的查詢結果畫成，不是節目裡的投影片。黃色是 2025 年 10 月，紅色是 2026 年 7 到 10 月，中間的月份沒有畫；數字是當月發布的 CVE，不等於當月才被發現。</figcaption></figure>
+<p>他把這波激增歸給過去大約 8 個月，所有人在開源和各種商業軟體裡找弱點，並用「Mythos 時刻」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1050s" target="_blank" rel="noopener noreferrer">17:30</a>）概括。Mythos 指 Anthropic 在 2026 年 4 月公布、主打資安能力的 Claude Mythos Preview（<a href="https://www.anthropic.com/glasswing" target="_blank" rel="noopener noreferrer">Anthropic Glasswing</a>）；Kurtz 說這是他用來泛指「能非常快找到所有這些弱點的 AI」的說法（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1492s" target="_blank" rel="noopener noreferrer">24:52</a>）。他說 Mythos 剛推出時，就能見度和認知來說，「他們幾週內做的，大概比資安產業過去 30 年做的還多」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=469s" target="_blank" rel="noopener noreferrer">07:49</a>）。</p>
+<p>這些弱點從哪裡來？Calacanis 猜，一部分是 AI 寫程式工具讓大家交付了更多程式碼，但大多數應該是一直存在、只是沒被發現的弱點（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1116s" target="_blank" rel="noopener noreferrer">18:36</a>）。Kurtz 答沒錯，接著談的是後半：「這當中的絕大多數都是休眠狀態、一直沒被發現的」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1124s" target="_blank" rel="noopener noreferrer">18:44</a>）。程式碼變多那一半，他沒有再談。</p>
+<p>他舉最近的 PHP 弱點，說可以追溯到大約 2004 年（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1132s" target="_blank" rel="noopener noreferrer">18:52</a>）；研究者公布的時間軸確實從 2004 年講起，那是同類問題的研究史（<a href="https://calif.io/php2shell/" target="_blank" rel="noopener noreferrer">Calif 研究頁</a>；這起事件另有<a href="https://lushinshang.github.io/php2shell-cve-2026-109618/" target="_blank" rel="noopener noreferrer">本專案的 PHP2Shell 導讀</a>）。他說 PHP 的問題過去四、五年就有人知道，但開發者覺得不太能被利用、修起來又像動手術，就擱著。現在的突破在於，「大家不僅找到了新弱點，而且還能夠證明那些我們已知存在的舊弱點實際上是可利用的」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1176s" target="_blank" rel="noopener noreferrer">19:36</a>）。</p>
+<p>這就接到弱點串接。他先把弱點分成低、中、高風險，再區分軟體有問題和這個問題真的能被拿來利用。單看一個低風險弱點，大家會覺得不是優先要務；但 AI 很會把它們組起來，「你可以把 3 個、4 個、10 個，甚至 100 個低風險弱點串接在一起」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1284s" target="_blank" rel="noopener noreferrer">21:24</a>），變成可以遠端執行程式碼的高風險弱點，也就是從遠端完全控制那台系統，「那就遊戲結束了」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1302s" target="_blank" rel="noopener noreferrer">21:42</a>）。<strong>他說這是 AI 帶來的重大突破，也是現在攻擊實際發生的方式</strong>（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1307s" target="_blank" rel="noopener noreferrer">21:47</a>）。</p>
+<h2 id="sec-4">門檻塌下來：任何人都可能像國家級對手</h2>
+<p>Kurtz 為這段準備了一張投影片，標題是頂級掠食者現在是 agent。他把對手排成一座金字塔：最底層是駭客行動主義者，人最多、技術最不成熟；中間是網路犯罪，比較成熟、人比較少；再往上是國家級。「國家級過去是頂級掠食者」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=662s" target="_blank" rel="noopener noreferrer">11:02</a>），現在頂端換成他說的 agent 級對手（agent state）。</p>
+<figure class="section-figure"><picture><source media="(max-width: 640px)" srcset="images/fig-pyramid-zh-mobile.svg"><img src="images/fig-pyramid-zh.svg" alt="示意圖：左邊是原本的金字塔，由下到上是駭客行動主義者、網路犯罪、國家級，頂端是 agent，越往上人越少、技術越成熟。右邊是有了 agent 之後，三類對手並排在同一高度，底下都墊著 agent，寫著能力門檻被拉平。圖上標示這是 Kurtz 的比喻。" width="960" height="540" loading="lazy" style="--ar-d:960/540;--ar-m:540/960" tabindex="0" role="button" aria-label="放大圖片：示意圖：左邊是原本的金字塔，由下到上是駭客行動主義者、網路犯罪、國家級，頂端是 agent，越往上人越少、技術越成熟。右邊是有了 agent 之後，三類對手並排在同一高度，底下都墊著 agent，寫著能力門檻被拉平。圖上標示這是 Kurtz 的比喻。"></picture><figcaption>本文重畫的示意，不是他的投影片原圖。左半邊照他投影片的層次（10:46–11:47）；右半邊把 agent 畫成三類對手共同的底座，是本文對「金字塔被壓平」的畫法，他沒有這樣畫。</figcaption></figure>
+<p>他的意思是：「有了 agent，這座金字塔已經完全塌平了」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=671s" target="_blank" rel="noopener noreferrer">11:11</a>），國家級的能力一路普及到最底層的駭客行動主義者。他說這是在製造更多對手，連破壞力都人人拿得到。他也承認，到這個階段它可能已經不是金字塔的形狀了。</p>
+<aside class="note"><p>重點：跟一年前比，以現在的模型和工具，「任何人看起來都可以像國家級對手」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=693s" target="_blank" rel="noopener noreferrer">11:33</a>）。</p></aside>
+<p>Calacanis 接著問，agent 會不會吸引新的人加入這些駭客族群。Kurtz 說在網路犯罪看到很多（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=810s" target="_blank" rel="noopener noreferrer">13:30</a>），「網路犯罪現在是一門 200 億美元的生意」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=813s" target="_blank" rel="noopener noreferrer">13:33</a>），不管是勒索軟體還是勒索外洩，「要闖進去太容易，賺錢也太容易」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=822s" target="_blank" rel="noopener noreferrer">13:42</a>）。</p>
+<h3>他從 Hugging Face 事件看到什麼</h3>
+<p>其實在談金字塔之前，Calacanis 一開場就提了 2026 年 7 月的 Hugging Face 事件：OpenAI 在一次評估中放出的 AI agent，闖進了託管 AI 模型的平台 Hugging Face。Calacanis 把它當成這一波的起跑槍，問 Kurtz 事後怎麼看。</p>
+<p>Kurtz 說，很多人把它當分水嶺，覺得那是已知第一起端到端的自主攻擊（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=251s" target="_blank" rel="noopener noreferrer">04:11</a>）；他把事件概括成 OpenAI 把 agent 的安全氣囊拿掉，想看看它們能不能通過測試。但他說：「我不認為那是頓悟時刻。」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=285s" target="_blank" rel="noopener noreferrer">04:45</a>）他認為真正的重點是，「防禦方自己的模型沒有前沿等級的能力，因此無法理解發生了什麼事」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=286s" target="_blank" rel="noopener noreferrer">04:46</a>）。他說前沿模型拒答，防禦方只好去找中國的模型（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=297s" target="_blank" rel="noopener noreferrer">04:57</a>）；從上下文看，他指的是調查這起事件的 Hugging Face。Hugging Face 的公告寫的是，自家的鑑識工作被託管模型的護欄擋下，改在自架的開放權重模型（權重公開、任何人都能下載自己跑的模型）GLM-5.2 上做（<a href="https://huggingface.co/blog/security-incident-july-2026" target="_blank" rel="noopener noreferrer">Hugging Face 公告</a>）。事件經過另見<a href="https://lushinshang.github.io/OpenAI_HuggingFace_Incident/" target="_blank" rel="noopener noreferrer">本專案的 OpenAI × Hugging Face 事件導讀</a>。</p>
+<p><strong>他的結論是，前沿 AI 的力量必須交到防禦方手上</strong>（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=310s" target="_blank" rel="noopener noreferrer">05:10</a>）。</p>
+<h3>前沿模型、harness 和開放權重</h3>
+<p>Calacanis 把前沿模型比成飛彈、防守方拿的是步槍，又問：這類能力只給大約 40 家公司，CrowdStrike 在不在裡面（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=432s" target="_blank" rel="noopener noreferrer">07:12</a>）？Kurtz 答：「我們在 Glasswing 和 Daybreak 裡。」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=448s" target="_blank" rel="noopener noreferrer">07:28</a>）那是 Anthropic 和 OpenAI 各自的受信任存取計畫，兩個計畫的夥伴名單上都有 CrowdStrike（<a href="https://www.anthropic.com/glasswing" target="_blank" rel="noopener noreferrer">Anthropic Glasswing</a>、<a href="https://openai.com/daybreak/partners/" target="_blank" rel="noopener noreferrer">OpenAI Daybreak 夥伴頁</a>）。</p>
+<p>他說模型本身已經很強，搭配好的 harness（包在模型外面、讓它能用工具、照流程做事的那層程式），結果更好。現在的程度是，這些模型隨便哪一個，都能讓用的人擁有國家級的能力（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=495s" target="_blank" rel="noopener noreferrer">08:15</a>）。</p>
+<p>能力也外溢到開放權重模型：「它們確實落後，但沒有落後那麼多」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=518s" target="_blank" rel="noopener noreferrer">08:38</a>）。Calacanis 追問落後幾個月還是幾季，Kurtz 的回答有條件：他認為其中一些模型配上對的 harness，跟今天最好的模型比，「你可以做到持平甚至更好」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=542s" target="_blank" rel="noopener noreferrer">09:02</a>）；「所以如果只是把模型拉下來用，大概落後 3 個月」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=547s" target="_blank" rel="noopener noreferrer">09:07</a>）。</p>
+<p>他說很多人在用去除拒答的模型，講者用的字是 obliterated，意思是把模型原本會拒絕某些請求的行為拿掉。做法是拿開放權重模型，「基本上就是透過後訓練把拒答去掉，它們就變得非常非常強大」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=575s" target="_blank" rel="noopener noreferrer">09:35</a>），再混搭不同模型使用。</p>
+<p>Calacanis 問：如果大家武器一樣，防守方又有用不完的 GPU，好人最後會不會贏？Kurtz 認為那是必須走的方向（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=915s" target="_blank" rel="noopener noreferrer">15:15</a>），但他接著說，<strong>現在有點像一場不對稱的比賽，攻擊方其實領先防禦方</strong>（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=935s" target="_blank" rel="noopener noreferrer">15:35</a>），原因是模型太容易取得；「就算你在前沿模型周圍加更多護欄也沒用，精靈已經從瓶子裡跑出來了」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=967s" target="_blank" rel="noopener noreferrer">16:07</a>）。</p>
+<h3>企業為什麼自己跑模型</h3>
+<p>開放權重也是企業自己的選擇。Calacanis 後來把話題轉到開源，先提那週外流的消息：政府裡的對中鷹派想點名羞辱使用中國開源模型的公司。他覺得這很瘋狂，並說兩人大概看法一致，「開源其實是解方」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2118s" target="_blank" rel="noopener noreferrer">35:18</a>）。Kurtz 沒有正面接這句，先區分模型種類：有開放權重又開源的，也有閉源但開放權重的，重點是可以改權重。</p>
+<p>他轉述客戶的說法，也提到節目自己談過的：token maxing（token 是模型處理文字的計量單位，意思是盡量多用 token）的時代已經結束（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2151s" target="_blank" rel="noopener noreferrer">35:51</a>）。客戶想把成本降到最低，也想把模型和資料握在自己手上，做法是「我們要自己跑自己的模型」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2168s" target="_blank" rel="noopener noreferrer">36:08</a>）。他說客戶其實很想用美國的模型，「但非美國的模型裡也有很多真的非常好」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2173s" target="_blank" rel="noopener noreferrer">36:13</a>）。他們會在模型周圍加護欄，他也提到風險在模型本身：「你不太確定模型裡是不是有某個祕密詞可以啟動什麼東西」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2188s" target="_blank" rel="noopener noreferrer">36:28</a>）。自己的模型做不到的事，再由系統分派給前沿模型處理，也就是模型路由。他把這比成 Linux：拿一個版本 fork（從原專案複製出去的分支）出去，做成自己的。</p>
+<p>本機 AI 的部分，他說一年後回頭看，本機 AI 的使用量「我認為會爆表」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2278s" target="_blank" rel="noopener noreferrer">37:58</a>）。理由是現在卡在電力和 GPU，可是他說上次查的時候，全球插著電、運作得好好的電腦很多，連專做 AI 運算的晶片（NPU）和 CPU 的使用率都幾乎等於零。<strong>他預期會有很多推論（讓模型實際跑起來產生回答）在本機進行，做不到的再送到前沿模型</strong>（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2306s" target="_blank" rel="noopener noreferrer">38:26</a>）。他說這中間有一大堆資安問題要處理，但得同時和前沿模型、開放模型合作，「而且這對生態系有好處」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2318s" target="_blank" rel="noopener noreferrer">38:38</a>）。他也看好 Apple：「順帶一提，我認為 Apple 會做得非常好」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2427s" target="_blank" rel="noopener noreferrer">40:27</a>）。不過他也說，「前沿模型永遠都會有，而且它們永遠都會領先」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2505s" target="_blank" rel="noopener noreferrer">41:45</a>）。</p>
+<h2 id="sec-5">ARTEX：他說的 3 小時</h2>
+<p>Kurtz 要大家記住的攻擊框架叫 ARTEX。他說「這是一個 AI 攻擊框架，基本上是在夏末出現，然後到了 10 月被下架」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1850s" target="_blank" rel="noopener noreferrer">30:50</a>），由中國的某個人組起來。它怎麼運作，他只講到概念：人設定目標和目的，接著一群 agent 和子 agent 去偵察，找出某家公司在網路上的所有系統，找出缺陷、做出攻擊程式，再提升權限，最後偷走資料（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1869s" target="_blank" rel="noopener noreferrer">31:09</a>）。投影片的副標題寫得更短：人給目標，其餘交給 agent。</p>
+<figure class="section-figure"><picture><source media="(max-width: 640px)" srcset="images/fig-artex-flow-zh-mobile.svg"><img src="images/fig-artex-flow-zh.svg" alt="流程示意：人給目標，之後全由 agent 依序執行偵察、找弱點、利用、提升權限、偷資料。圖上標示依 Kurtz 的口頭說明畫成。" width="960" height="540" loading="lazy" style="--ar-d:960/540;--ar-m:540/960" tabindex="0" role="button" aria-label="放大圖片：流程示意：人給目標，之後全由 agent 依序執行偵察、找弱點、利用、提升權限、偷資料。圖上標示依 Kurtz 的口頭說明畫成。"></picture><figcaption>本文依 Kurtz 在 30:50–31:45 的口頭說明畫的概念示意，不含任何技術細節。</figcaption></figure>
+<p>他說危險在速度：「鎖定目標不到 3 個小時，整家公司就會在不到 3 個小時內被徹底攻陷」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1909s" target="_blank" rel="noopener noreferrer">31:49</a>）。投影片上的不到三小時，寫的則是部分入侵中從鎖定目標到取得高權限，範圍比較窄。</p>
+<p>他接著提到韓國的案子，說 CrowdStrike 找到部分控制端，對方同時對 200 家機構執行 agent（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1915s" target="_blank" rel="noopener noreferrer">31:55</a>）。在 CrowdStrike 自己的公開報告裡，韓國案與 200 個組織是兩篇、兩件事（<a href="https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/" target="_blank" rel="noopener noreferrer">CrowdStrike，南韓金融機構</a>、<a href="https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/" target="_blank" rel="noopener noreferrer">CrowdStrike，VAPOR PANDA</a>）。</p>
+<p>他說作者在韓國事件後把專案撤下，但它原本全部開源，大家早就留了複本，「現在 ARTEX 已經有超過 12,000 個 fork」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1948s" target="_blank" rel="noopener noreferrer">32:28</a>）。這個數字和前面的 3 小時，都只有他的說法。錄影當天早上，CrowdStrike 的事件應變服務還接到一起 ARTEX 攻擊，派了人去協助。</p>
+<p>他把這幾段收成一句：弱點指數成長、AI 普及，「任何人都能變成國家級，而且你有個基本上能在 3 小時內駭入一家公司的框架」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1986s" target="_blank" rel="noopener noreferrer">33:06</a>），這就是大家趕著修補的原因。<strong>他預告後面還會有一大堆其他攻擊框架</strong>（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2001s" target="_blank" rel="noopener noreferrer">33:21</a>），並說這類超高速攻擊的數量是前所未見的（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2005s" target="_blank" rel="noopener noreferrer">33:25</a>）。</p>
+<p>Calacanis 則認為，ARTEX 是開源的，大家看得到每一行、找得到每個 fork，各國防禦單位大概都在裡面，反而有完整資料可以中和它（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2036s" target="_blank" rel="noopener noreferrer">33:56</a>）。Kurtz 沒有回這一點，話題轉到企業怎麼用開放權重模型（見上一節）。</p>
+<h2 id="sec-6">能登入，何必闖入</h2>
+<p>「能登入，何必闖入？」這句是 Calacanis 提的，他說這是上次 Kurtz 對他說過、讓他印象很深的話（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2548s" target="_blank" rel="noopener noreferrer">42:28</a>）。這一場 Kurtz 自己的說法是：「登入確實比真的闖入容易」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2668s" target="_blank" rel="noopener noreferrer">44:28</a>）。</p>
+<p>他先講釣魚：「釣取憑證仍然很容易」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2674s" target="_blank" rel="noopener noreferrer">44:34</a>），有了 AI，整套攻擊行動現在全部自動化。有人會說自己有多因素驗證，除了密碼還要再驗證一樣東西。他說那很好，但攻擊者會攔截你的帳密，<strong>更要緊的是偷走 session token</strong>（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2695s" target="_blank" rel="noopener noreferrer">44:55</a>）。</p>
+<p>session token 是你登入成功後，網站發給瀏覽器的通行證。他用信箱舉例：你驗證過一次之後，它不會在你每讀一封信就要你重新驗證，因為有個 session。對手偷走這張通行證，就等於拿到已經驗證過的身分，可以直接進去。Microsoft 的資安文章也寫過，重放已完成多因素驗證的 token，就不必再過一次驗證（<a href="https://www.microsoft.com/en-us/security/blog/2022/11/16/token-tactics-how-to-prevent-detect-and-respond-to-cloud-token-theft/" target="_blank" rel="noopener noreferrer">Microsoft，token 竊取</a>）。</p>
+<figure class="section-figure"><picture><source media="(max-width: 640px)" srcset="images/fig-session-token-zh-mobile.svg"><img src="images/fig-session-token-zh.svg" alt="流程示意：正常登入時，使用者輸入密碼、通過多因素驗證，網站發出通行證（session token），之後不必再驗證。通行證被偷之後，對手拿著同一張通行證，跳過密碼與多因素驗證，再建立規則把匯款信藏起來。" width="960" height="540" loading="lazy" style="--ar-d:960/540;--ar-m:540/960" tabindex="0" role="button" aria-label="放大圖片：流程示意：正常登入時，使用者輸入密碼、通過多因素驗證，網站發出通行證（session token），之後不必再驗證。通行證被偷之後，對手拿著同一張通行證，跳過密碼與多因素驗證，再建立規則把匯款信藏起來。"></picture><figcaption>本文依 Kurtz 在 44:28–46:07 的說法畫的概念示意。</figcaption></figure>
+<p>他說這通常就是商業電子郵件詐騙（騙企業匯款的郵件詐騙）的運作方式：對手進到信箱，建立自動規則，把匯款之類的信移到「你永遠看不到的資料夾」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2758s" target="_blank" rel="noopener noreferrer">45:58</a>），再開始跟目標往來。</p>
+<h3>北韓 IT 工作者</h3>
+<p>他說登入的下一步演進，是北韓在做的事：「我何必闖入，直接讓人被錄用、拿到他們的筆電就好」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2783s" target="_blank" rel="noopener noreferrer">46:23</a>）。Calacanis 替一般觀眾補背景：北韓人應徵遠端工作、被錄用，公司把筆電寄到某個地址，他們再從北韓連進去；他也舉了一名女子家裡被查到約 80 台筆電的案子（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2806s" target="_blank" rel="noopener noreferrer">46:46</a>），節目中接著說那是在德州。</p>
+<p>Kurtz 說，他認為 CrowdStrike 幾年前是最早公開談這件事的其中之一（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2821s" target="_blank" rel="noopener noreferrer">47:01</a>）。當時他們在測一套內部叫 Signal 的演算法，想從雜訊裡挑出不該錯過的小訊號，結果看到很怪的現象：「為什麼這些遠端鍵盤滑鼠 Pi 裝置到處都在連線？」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2852s" target="_blank" rel="noopener noreferrer">47:32</a>）情報團隊查下去，認為是北韓，也認為這些人是員工。</p>
+<p>難的是怎麼開口。團隊得告訴客戶，他們的員工可能不是他們的員工，這跟說可能有惡意軟體完全不同，等於是說「Bob 不是真正的 Bob」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2892s" target="_blank" rel="noopener noreferrer">48:12</a>）。他決定把發現的東西帶去給客戶，「我們可能是錯的，但還是告訴他們」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2900s" target="_blank" rel="noopener noreferrer">48:20</a>）。<strong>他說前 40 次通知全部說中</strong>（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2902s" target="_blank" rel="noopener noreferrer">48:22</a>），客戶都說從沒聽過。</p>
+<p>現在這已經是一整個產業：人頭把筆電寄到筆電農場，北韓的團隊連進去，在幕後做事，同時也能存取公司系統。他最後一個故事是：通知一家公司之後，去問負責錄用的主管有沒有見過這個人，對方說面試時沒開鏡頭。人資說要開除，公司裡卻有人問：「我們真的非得開除他們不可嗎？」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2950s" target="_blank" rel="noopener noreferrer">49:10</a>）「團隊裡就屬他們工作表現最棒。」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2952s" target="_blank" rel="noopener noreferrer">49:12</a>）</p>
+<p>Calacanis 接著說，聽過有公司要求面試者說一句貶低金正恩的話，把人逼出原形，不過他自己也說不確定對方實際怎麼講（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2964s" target="_blank" rel="noopener noreferrer">49:24</a>）。Kurtz 說「那是我們做的」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2971s" target="_blank" rel="noopener noreferrer">49:31</a>），是 CrowdStrike 負責反制對手的情報主管 Adam 叫合作的客戶這樣問。</p>
+<h2 id="sec-7">修完就安全了嗎</h2>
+<p>Calacanis 最後問：如果程式碼都由機器重寫、變得不那麼脆弱，一兩年後弱點會不會大幅減少、好人徹底贏；還是會像《Mad Magazine》的諜對諜漫畫，只會不斷升級？</p>
+<p>Kurtz 說他也常用諜對諜這個比喻，他認為是後者，而且即使零個弱點、到處都是完美的程式碼也一樣。</p>
+<aside class="note"><p>重點：「就算全世界都是完美的程式碼，你還是會有入侵事件」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=3051s" target="_blank" rel="noopener noreferrer">50:51</a>）。</p></aside>
+<p>很多人以為只要搶著修補所有東西就沒事，他說事實並非如此。<strong>他沒有說修補沒用。</strong>「我們應該修補。」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=3059s" target="_blank" rel="noopener noreferrer">50:59</a>）也該清理、提高攻擊難度，只是驗證、身分這些問題，還有其他狀況，還是會發生（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=3063s" target="_blank" rel="noopener noreferrer">51:03</a>）。</p>
+<p>他說，從 AI 的角度來看，「諜對諜就是紅隊與藍隊的循環」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=3070s" target="_blank" rel="noopener noreferrer">51:10</a>）。紅隊扮演攻擊的一方，藍隊負責防守，攻擊型 AI 和防禦型 AI 一直對打；「讓這類模型彼此對抗，會是很重要的一環」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=3091s" target="_blank" rel="noopener noreferrer">51:31</a>）。</p>
+<p>Calacanis 又問：企業發現北韓人滲透進來，可以反過來入侵他們嗎？Kurtz 說有過一些討論，在美國要做到這點，「我認為是屬於 Title 50 的範疇，只有政府才擁有這項權力」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=3124s" target="_blank" rel="noopener noreferrer">52:04</a>）。Title 50 指美國法典第 50 篇，他的英文原話用的是 I believe。他接著說也許範圍會擴大，但他心裡沒有什麼具體的想法。他認為最好的做法是很強的防禦，出事時跟執法機關合作。</p>
+<p>他最後給大企業一個很實際的建議：「當你想打電話求助朋友時，你得先有朋友才行」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=3156s" target="_blank" rel="noopener noreferrer">52:36</a>）。「你應該要知道你當地 FBI 辦事處的探員是誰」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=3163s" target="_blank" rel="noopener noreferrer">52:43</a>），因為第一次打給他們，不應該是出事的時候。</p>
+<h2 id="sec-8">講者說法與公開紀錄的落差</h2>
+<p>節目裡有六處說法，和查得到的公開紀錄對不起來，各用一句交代：</p>
+<ol class="takeaways"><li>主持人說 2026 年到目前為止有 17,000 個 CVE（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1082s" target="_blank" rel="noopener noreferrer">18:02</a>），Kurtz 接著也用這個數字形容今年找到的量（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1192s" target="_blank" rel="noopener noreferrer">19:52</a>）；投影片寫的 17k 是 2026 年 10 月單月，NVD 的十月數字是 17,481（2025 年 10 月是 4,389），2026 年到 11 月 27 日共 108,059，佔歷來的 24.94%（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=1" target="_blank" rel="noopener noreferrer">NVD API</a>）。</li><li>Kurtz 說 CVE「真的是每個月都在翻倍」（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1071s" target="_blank" rel="noopener noreferrer">17:51</a>），NVD 2026 年 7 到 10 月各是 9,919、12,719、15,074、17,481，<strong>每月增加約一成六到兩成八</strong>；他說的約四分之一與十月增加約 300%（約為去年同月的四倍）則成立（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=1" target="_blank" rel="noopener noreferrer">NVD API</a>）。</li><li>Kurtz 說開放權重模型直接拿來用大概落後 3 個月（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=547s" target="_blank" rel="noopener noreferrer">09:07</a>），英國 AI 安全研究所 2026 年 7 月量到的是，領先的開放權重模型在資安能力上約等於 4 到 7 個月前的前沿封閉模型（<a href="https://www.aisi.gov.uk/blog/how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber" target="_blank" rel="noopener noreferrer">英國 AISI</a>）。</li><li>Kurtz 說網路犯罪是 200 億美元的生意（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=813s" target="_blank" rel="noopener noreferrer">13:33</a>），最接近的官方數字是 FBI 網路犯罪申訴中心 2025 年報的通報損失 208.77 億美元，那是受害者的損失，不是犯罪的營收，也不限於勒索（<a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" target="_blank" rel="noopener noreferrer">FBI IC3 2025 年報</a>）。</li><li>筆電農場的例子是主持人提的，約 80 台筆電，節目中接著說是在德州（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2816s" target="_blank" rel="noopener noreferrer">46:56</a>、<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2817s" target="_blank" rel="noopener noreferrer">46:57</a>），公開紀錄裡找不到住處約 80 台、位在德州的對應案件，最接近的司法部案件在亞利桑那州，住處查扣 90 多台（<a href="https://www.justice.gov/opa/pr/arizona-woman-sentenced-17m-information-technology-worker-fraud-scheme-generated-revenue" target="_blank" rel="noopener noreferrer">美國司法部</a>）。</li><li>Kurtz 說他認為企業反擊屬於 Title 50、只有政府有權（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=3124s" target="_blank" rel="noopener noreferrer">52:04</a>），白宮 2026 年 8 月的備忘錄已要求政府設立計畫，授權參與的民間公司在政府監督下進行網路監控與網路效果行動（<a href="https://www.whitehouse.gov/presidential-actions/2026/08/expanding-capabilities-to-combat-transnational-cyber-enabled-crime/" target="_blank" rel="noopener noreferrer">白宮備忘錄</a>）。</li></ol>
+<h2 id="sec-9">讀這場訪談要記得的限制</h2>
+<ul><li>Kurtz 賣的是防禦產品。「攻擊方領先」「要把前沿 AI 交給防禦方」「現代化是業界的機會」這幾個結論，都和他公司的生意同方向，不代表一定錯，但讀的時候要記得。談修補造成當機的人，自己公司也出過事：<strong>2024 年 7 月，CrowdStrike 推送的一次內容設定更新造成全球大規模當機</strong>，公司事後發布了根因分析（<a href="https://www.crowdstrike.com/en-us/blog/channel-file-291-rca-available/" target="_blank" rel="noopener noreferrer">CrowdStrike 根因分析</a>）。節目裡沒有提到這件事。</li><li>他和他談的事件有利害關係。CrowdStrike 在 Glasswing 與 Daybreak 的夥伴名單上；據 OpenAI 的 Hugging Face 事件技術報告，OpenAI 也請了包括 CrowdStrike 在內的外部顧問複核關鍵發現（<a href="https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf" target="_blank" rel="noopener noreferrer">OpenAI 技術報告</a>，這一點只有單一來源）。</li><li>多個說法只有他講，當機原因也還沒定案。ARTEX 的來歷（夏末出現、10 月下架、作者在中國）、3 小時與 12,000 個 fork、前 40 次通知全中、部分開放權重模型配上 harness 可以持平今天最好的模型、這些模型任何一個都能給人國家級能力，以及投影片上的六天六起當機、新弱點平均不到 24 小時被利用，都沒有獨立來源。撰稿時，近期幾起當機多數查不到最終根因報告；六起都是修補造成，是主持人的假設，Microsoft 那次沒有駭客，Kurtz 也只說他照對方公布的說法理解。</li><li>他說 Mythos 幾週內在能見度與認知上做的，大概比資安產業 30 年還多，這是他的評價，沒有可以比較的基準。</li><li>主持人是投資人。Calacanis 在節目中提到自己育成的公司、自己買的 Apple 股票、自己是多家創投的有限合夥人（LP，基金的出資人），談開源與本機 AI 時的立場也很鮮明。</li><li>說話者是推斷的。字幕沒有說話者標記，本文的歸屬依字幕換人記號、AI 聽音與上下文判斷，主持人與 Kurtz 重疊說話的少數幾處可能有誤。英文是機器字幕，經 AI 聽音校對，仍可能有聽錯的地方。資料截至 2026-11-28。</li></ul>
+<h2 id="sec-10">可以馬上做的事</h2>
+<p>以下都是防禦面的做法。附官方文件連結的是該文件的建議，附影片時間戳的是訪談中提到的做法，其餘是本文依訪談整理的建議。</p>
+<h3>一般人</h3>
+<ol class="takeaways"><li>帳號能改用抗釣魚的多因素驗證（例如 FIDO2 安全金鑰）就改用，這類方式比較難被釣魚網站轉手（<a href="https://www.microsoft.com/en-us/security/blog/2022/07/12/from-cookie-theft-to-bec-attackers-use-aitm-phishing-sites-as-entry-point-to-further-financial-fraud/" target="_blank" rel="noopener noreferrer">Microsoft，AiTM 釣魚</a>）。</li><li>突然要你登入、付款或提供資料的訊息，不要點訊息裡的連結，改用自己原本知道的管道確認。主持人提到，有基金現在對 LP 改用先寄信、請對方打固定號碼、掛斷後再回撥的流程（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2627s" target="_blank" rel="noopener noreferrer">43:47</a>）。</li><li>手機、電腦和常用軟體開啟自動更新；偶爾看一下信箱有沒有不認識的轉寄設定或收件規則，發現就刪掉並改密碼。</li></ol>
+<h3>資訊與資安人員</h3>
+<ol class="takeaways"><li>監控異常登入，特別是高風險登入之後緊接著新增收件匣規則的組合；發現帳號被盜時，撤銷 refresh token、重設密碼，再檢查規則與轉寄（<a href="https://www.microsoft.com/en-us/security/blog/2022/11/16/token-tactics-how-to-prevent-detect-and-respond-to-cloud-token-theft/" target="_blank" rel="noopener noreferrer">Microsoft，token 竊取</a>）。</li><li>用條件式存取限制只能從受管、合規的裝置登入，特權帳號用抗釣魚的多因素驗證，並且與日常信箱分開（<a href="https://www.microsoft.com/en-us/security/blog/2022/11/16/token-tactics-how-to-prevent-detect-and-respond-to-cloud-token-theft/" target="_blank" rel="noopener noreferrer">Microsoft，token 竊取</a>）。</li><li>封鎖信箱自動轉寄到外部、替外部來信加警示、停用舊的郵件協定（<a href="https://www.ic3.gov/PSA/2020/PSA200406" target="_blank" rel="noopener noreferrer">FBI IC3，BEC 防範</a>）。</li><li>修補排序先看對外服務與已知被利用的弱點，並準備分批部署與回復計畫。CISA 在 PHP 事件建議，無法立即更新的組織先把系統下線到修補完成（<a href="https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching" target="_blank" rel="noopener noreferrer">CISA 警示</a>）。</li></ol>
+<h3>主管與決策者</h3>
+<ol class="takeaways"><li>事先決定哪些服務在緊急修補時可以暫時下線、誰有權拍板，不要等到當天臨場討論。</li><li>遠端招募要有即時的身分驗證，留意公司筆電上出現遠端桌面工具或 KVM 裝置，並讓人資、資訊、資安一起處理（<a href="https://www.ic3.gov/PSA/2026/PSA261013" target="_blank" rel="noopener noreferrer">FBI IC3，北韓 IT 工作者</a>）。</li><li><strong>平時就認識執法單位的窗口</strong>，不要等出事才第一次打電話。這是 Kurtz 對大企業的建議，他說的是當地的 FBI 辦事處（<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=3163s" target="_blank" rel="noopener noreferrer">52:43</a>）。</li></ol>
+<h2 id="sec-11">製作說明：這篇導讀由 AI 模型完成</h2>
+<p>本導讀的分析與撰稿由 AI 模型完成，不是人類分析，也沒有經過人工逐句校稿。整體流程由 Claude Fable 5.2 統籌，各步驟的分工如下：</p>
+<ul><li>聽音校對：英文字幕是 YouTube 機器字幕，由 agy 的 Gemini 4 Hydrogen 聆聽全片、搭配 Whisper large-v3-turbo 轉寫交叉比對。兩路一致才修改字幕用字；兩路不一致的句子，本文只轉述、不當直接引言。</li><li>翻譯：逐句中文由 agy 的 Gemini 3.8 Flash 翻譯，四位 Claude Sonnet 5.5 逐章修詞，Claude Opus 5.5 讀完全部 666 句統一審查。</li><li>說話者：每句是誰說的，由 Claude Sonnet 5.5 依字幕換人記號、AI 聽音紀錄與上下文標註，沒有直接聽音訊。</li><li>查證：兩位 Claude Sonnet 5.5、agy 的 Gemini 3.8 Flash 與 codex 四路各自獨立查證，再由主控回到一手來源核對。重要說法須有官方或一手來源；只有單方或只有講者說法的內容降級標示。</li><li>撰稿與審稿：Claude Opus 5.5 撰稿；兩位 Claude Sonnet 5.5 分別審事實歸屬與編輯可讀性；Claude Opus 5.5 依審稿意見修稿，並依總編輯準則潤稿、標示重點；再由一位 Claude Sonnet 5.5 終審，主控依終審意見做最後修改。</li><li>圖片：Claude Sonnet 5.5 以程式產生的 SVG 示意圖，不是影片畫面；長條圖的數字來自 NVD。</li></ul>
+<p>節目中的兩段贊助口播保留在字幕與播放器裡，正文不提。完整中文譯本見<a href="translation-zh.html">全文譯本</a>，中英對照可用<a href="player.html">字幕同步播放器</a>。</p>
+<h2 id="sec-12">來源清單</h2>
+<ul class="sources"><li>CrowdStrike CEO: AI Cyberattack Wave, Hyperspeed Hacks, &amp; The Patching Problem，All-In Podcast，2026-11-24 上傳，第一手：<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=o6KIjtkRdOI</a></li><li>NVD CVE API 2.0（數字為 2026-11-28 查詢結果），美國國家標準暨技術研究院，官方：<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=1" target="_blank" rel="noopener noreferrer">https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=1</a></li><li>Hugging Face security incident（July 2026），Hugging Face，2026-07-16，官方：<a href="https://huggingface.co/blog/security-incident-july-2026" target="_blank" rel="noopener noreferrer">https://huggingface.co/blog/security-incident-july-2026</a></li><li>OpenAI–Hugging Face Incident Technical Report，OpenAI，日期未標，官方：<a href="https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf" target="_blank" rel="noopener noreferrer">https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf</a></li><li>Project Glasswing，Anthropic，2026-04-07（頁面 2026-10-06 更新），官方：<a href="https://www.anthropic.com/glasswing" target="_blank" rel="noopener noreferrer">https://www.anthropic.com/glasswing</a></li><li>Daybreak partners，OpenAI，日期未標，官方：<a href="https://openai.com/daybreak/partners/" target="_blank" rel="noopener noreferrer">https://openai.com/daybreak/partners/</a></li><li>How far behind the frontier are leading open-weight models on cyber?，英國 AI Security Institute，2026-07-17，官方：<a href="https://www.aisi.gov.uk/blog/how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber" target="_blank" rel="noopener noreferrer">https://www.aisi.gov.uk/blog/how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber</a></li><li>Unknown threat actor uses ARTEX to target South Korean finance，CrowdStrike，2026-10-07，廠商：<a href="https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/" target="_blank" rel="noopener noreferrer">https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/</a></li><li>VAPOR PANDA uses ARTEX to scale global campaign，CrowdStrike，2026-10-29，廠商：<a href="https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/" target="_blank" rel="noopener noreferrer">https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/</a></li><li>PHP2Shell，Calif，頁面未標日期，研究者：<a href="https://calif.io/php2shell/" target="_blank" rel="noopener noreferrer">https://calif.io/php2shell/</a></li><li>Critical vulnerabilities in PHP require immediate patching，CISA，2026-10-21（10-26 修訂），官方：<a href="https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching" target="_blank" rel="noopener noreferrer">https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching</a></li><li>CISA 通報：Java 重大弱點 CVE-2026-114938，CISA，2026-11-17，官方：<a href="https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4332a87" target="_blank" rel="noopener noreferrer">https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4332a87</a></li><li>FBI IC3 2025 Internet Crime Report，FBI，2026-04，官方：<a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" target="_blank" rel="noopener noreferrer">https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf</a></li><li>Token tactics: How to prevent, detect, and respond to cloud token theft，Microsoft，2022-11-16，官方：<a href="https://www.microsoft.com/en-us/security/blog/2022/11/16/token-tactics-how-to-prevent-detect-and-respond-to-cloud-token-theft/" target="_blank" rel="noopener noreferrer">https://www.microsoft.com/en-us/security/blog/2022/11/16/token-tactics-how-to-prevent-detect-and-respond-to-cloud-token-theft/</a></li><li>From cookie theft to BEC: Attackers use AiTM phishing sites as entry point to further financial fraud，Microsoft，2022-07-12，官方：<a href="https://www.microsoft.com/en-us/security/blog/2022/07/12/from-cookie-theft-to-bec-attackers-use-aitm-phishing-sites-as-entry-point-to-further-financial-fraud/" target="_blank" rel="noopener noreferrer">https://www.microsoft.com/en-us/security/blog/2022/07/12/from-cookie-theft-to-bec-attackers-use-aitm-phishing-sites-as-entry-point-to-further-financial-fraud/</a></li><li>Cyber Criminals Conduct Business Email Compromise through Exploitation of Cloud-Based Email Services（I-040620-PSA），FBI IC3，2020-04-06，官方：<a href="https://www.ic3.gov/PSA/2020/PSA200406" target="_blank" rel="noopener noreferrer">https://www.ic3.gov/PSA/2020/PSA200406</a></li><li>North Korean IT Workers Expanding Use of Facilitators, Broadening Recruitment（I-101326-PSA），FBI IC3，2026-10-13，官方：<a href="https://www.ic3.gov/PSA/2026/PSA261013" target="_blank" rel="noopener noreferrer">https://www.ic3.gov/PSA/2026/PSA261013</a></li><li>Arizona Woman Sentenced for $17M Information Technology Worker Fraud Scheme that Generated Revenue for North Korea，美國司法部，2025-07-24，官方：<a href="https://www.justice.gov/opa/pr/arizona-woman-sentenced-17m-information-technology-worker-fraud-scheme-generated-revenue" target="_blank" rel="noopener noreferrer">https://www.justice.gov/opa/pr/arizona-woman-sentenced-17m-information-technology-worker-fraud-scheme-generated-revenue</a></li><li>Expanding Capabilities to Combat Transnational Cyber-Enabled Crime，白宮，2026-08-12，官方：<a href="https://www.whitehouse.gov/presidential-actions/2026/08/expanding-capabilities-to-combat-transnational-cyber-enabled-crime/" target="_blank" rel="noopener noreferrer">https://www.whitehouse.gov/presidential-actions/2026/08/expanding-capabilities-to-combat-transnational-cyber-enabled-crime/</a></li><li>Channel File 291 Root Cause Analysis，CrowdStrike，2024-08-06，廠商：<a href="https://www.crowdstrike.com/en-us/blog/channel-file-291-rca-available/" target="_blank" rel="noopener noreferrer">https://www.crowdstrike.com/en-us/blog/channel-file-291-rca-available/</a></li><li>延伸閱讀：OpenAI × Hugging Face 事件深度導讀，本專案：<a href="https://lushinshang.github.io/OpenAI_HuggingFace_Incident/" target="_blank" rel="noopener noreferrer">https://lushinshang.github.io/OpenAI_HuggingFace_Incident/</a></li><li>延伸閱讀：PHP2Shell（CVE-2026-109618）導讀，本專案：<a href="https://lushinshang.github.io/php2shell-cve-2026-109618/" target="_blank" rel="noopener noreferrer">https://lushinshang.github.io/php2shell-cve-2026-109618/</a></li></ul>
+</article></main>
+<footer>
+<p>本頁為對 All-In Podcast 影片〈CrowdStrike CEO: AI Cyberattack Wave, Hyperspeed Hacks, &amp; The Patching Problem〉的非官方導讀，影片版權屬原權利人。本導讀的分析與撰稿由 AI 模型完成，不是人類分析，也沒有經過人工逐句校稿；英文字幕是 YouTube 機器字幕，經 AI 依音訊校對，未經人工逐句校對。聽音校對、翻譯、查證、審稿、潤稿與製圖的模型分工見文末〈製作說明〉。內容資料截至 2026-11-28。</p>
+</footer>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片放大檢視"><button type="button" aria-label="關閉放大檢視">關閉（Esc）</button><img src="" alt=""></div>
+<script>
+(function(){
+  var box=document.getElementById('lightbox'), big=box.querySelector('img'), btn=box.querySelector('button'), last=null;
+  function open(img){last=img;big.src=img.currentSrc||img.src;big.alt=img.alt;box.classList.add('is-open');btn.focus();}
+  function close(){box.classList.remove('is-open');big.removeAttribute('src');if(last){last.focus();}}
+  document.querySelectorAll('figure img').forEach(function(img){
+    img.addEventListener('click',function(){open(img);});
+    img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(img);}});
+  });
+  box.addEventListener('click',function(e){if(e.target===box||e.target===btn){close();}});
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('is-open'))return;
+    if(e.key==='Escape'){close();}
+    if(e.key==='Tab'){e.preventDefault();btn.focus();}
+  });
+})();
+</script>
+<script data-polish>
+/* 沿用前一篇導讀的互動腳本，依本篇調整：只加互動，不改文章內容。不載入任何外部資源。 */
+(function(){
+  var doc = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. 導覽：閱讀進度與目前章節 */
+  var nav = document.querySelector('nav.toc');
+  var navList = nav && nav.querySelector('ul');
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+  var heads = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  var activeIdx = -1, lastY = window.scrollY, ticking = false, dock = null, dockTimer = 0;
+
+  function setActive(i){
+    if(i === activeIdx) return;
+    activeIdx = i;
+    links.forEach(function(a, k){
+      if(k === i){
+        a.setAttribute('aria-current', 'location');
+        if(navList && navList.scrollWidth > navList.clientWidth + 2){
+          navList.scrollTo({ left: a.offsetLeft - (navList.clientWidth - a.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+        } else if(navList && navList.scrollHeight > navList.clientHeight + 2){
+          var ar = a.getBoundingClientRect(), lr = navList.getBoundingClientRect();
+          navList.scrollTo({ top: navList.scrollTop + (ar.top - lr.top) - (navList.clientHeight - ar.height) / 2, behavior: reduce ? 'auto' : 'smooth' });
+        }
+      } else {
+        a.removeAttribute('aria-current');
+      }
+    });
+  }
+  function onScroll(){
+    ticking = false;
+    var y = window.scrollY;
+    var max = Math.max(1, doc.scrollHeight - window.innerHeight);
+    if(nav) nav.style.setProperty('--read-progress', Math.min(100, Math.max(0, y / max * 100)).toFixed(2) + '%');
+    var cur = -1;
+    for(var i = 0; i < heads.length; i++){
+      if(heads[i] && heads[i].getBoundingClientRect().top <= 140) cur = i;
+    }
+    setActive(cur);
+    if(dock){
+      var up = y < lastY - 4, down = y > lastY + 4;
+      if(y < 700 || down) dock.classList.remove('is-shown');
+      else if(up){
+        dock.classList.add('is-shown');
+        window.clearTimeout(dockTimer);
+        dockTimer = window.setTimeout(function(){
+          if(!dock.matches(':hover') && !dock.contains(document.activeElement)) dock.classList.remove('is-shown');
+        }, 3200);
+      }
+    }
+    lastY = y;
+  }
+  function requestTick(){ if(!ticking){ ticking = true; window.requestAnimationFrame(onScroll); } }
+  window.addEventListener('scroll', requestTick, { passive: true });
+  window.addEventListener('resize', requestTick, { passive: true });
+
+  /* 2. 時間戳做成小膠囊；日期不折行 */
+  Array.prototype.forEach.call(document.querySelectorAll('article a[href*="youtube.com/watch"]'), function(a){
+    if(/^\d{1,2}:\d{2}(?::\d{2})?$/.test(a.textContent.trim())) a.classList.add('ts-pill');
+  });
+  (function(){
+    var scope = document.querySelector('.page');
+    if(!scope || !document.createTreeWalker) return;
+    var re = /(\d{4}-\d{2}(?:-\d{2})?)/;
+    var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, null);
+    var nodes = [], n;
+    while((n = walker.nextNode())){
+      var par = n.parentElement;
+      if(par && !par.closest('script,style,code,svg,.nowrap-date') && re.test(n.nodeValue)) nodes.push(n);
+    }
+    nodes.forEach(function(node){
+      var frag = document.createDocumentFragment();
+      node.nodeValue.split(re).forEach(function(part){
+        if(/^\d{4}-\d{2}(?:-\d{2})?$/.test(part)){
+          var s = document.createElement('span');
+          s.className = 'nowrap-date';
+          s.textContent = part;
+          frag.appendChild(s);
+        } else if(part){
+          frag.appendChild(document.createTextNode(part));
+        }
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+  })();
+
+  /* 3. 放大檢視：圖說、前後張、鎖住背景捲動 */
+  (function(){
+    var box = document.getElementById('lightbox');
+    if(!box) return;
+    var big = box.querySelector('img');
+    var closeBtn = box.querySelector('button');
+    var imgs = Array.prototype.slice.call(document.querySelectorAll('figure img'));
+    var page = document.querySelector('.page');
+    var idx = -1;
+    if(closeBtn && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) closeBtn.textContent = '關閉';
+    var cap = document.createElement('p');
+    cap.className = 'lightbox-cap';
+    var bar = document.createElement('div');
+    bar.className = 'lightbox-nav';
+    function mk(dir, label, text){
+      var b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('data-dir', dir); b.setAttribute('aria-label', label); b.textContent = text;
+      return b;
+    }
+    var count = document.createElement('span');
+    bar.appendChild(mk('-1', '上一張圖', '←'));
+    bar.appendChild(count);
+    bar.appendChild(mk('1', '下一張圖', '→'));
+    box.appendChild(cap);
+    box.appendChild(bar);
+
+    function show(i){
+      if(!imgs.length) return;
+      idx = (i + imgs.length) % imgs.length;
+      var el = imgs[idx];
+      big.src = el.currentSrc || el.src;
+      big.alt = el.alt;
+      var fig = el.closest('figure');
+      var fc = fig && fig.querySelector('figcaption');
+      cap.textContent = fc ? fc.textContent : '';
+      count.textContent = (idx + 1) + ' / ' + imgs.length;
+    }
+    function remember(e){
+      var i = imgs.indexOf(e.target);
+      if(i === -1) return;
+      if(e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+      window.setTimeout(function(){ if(box.classList.contains('is-open')) show(i); }, 0);
+    }
+    document.addEventListener('click', remember, true);
+    document.addEventListener('keydown', remember, true);
+    bar.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('button[data-dir]') : null;
+      if(b){ e.stopPropagation(); show(idx + Number(b.getAttribute('data-dir'))); }
+    });
+    document.addEventListener('keydown', function(e){
+      if(!box.classList.contains('is-open')) return;
+      if(e.key === 'ArrowRight') show(idx + 1);
+      if(e.key === 'ArrowLeft') show(idx - 1);
+    });
+    /* Tab 在關閉、上一張、下一張三個按鈕之間循環（原本的處理只會回到關閉鈕） */
+    document.addEventListener('keydown', function(e){
+      if(e.key !== 'Tab' || !box.classList.contains('is-open')) return;
+      var f = Array.prototype.slice.call(box.querySelectorAll('button'));
+      if(!f.length) return;
+      var k = f.indexOf(document.activeElement);
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }, true);
+    if(window.MutationObserver){
+      var wasOpen = false;
+      new MutationObserver(function(){
+        var open = box.classList.contains('is-open');
+        if(open === wasOpen) return;
+        wasOpen = open;
+        doc.style.overflow = open ? 'hidden' : '';
+        if(page) page.inert = open;
+        if(nav) nav.inert = open;
+        if(open){
+          window.requestAnimationFrame(function(){ if(box.classList.contains('is-open') && closeBtn) closeBtn.focus(); });
+        } else if(idx > -1 && imgs[idx]){
+          var ae = document.activeElement;
+          if(!ae || ae === document.body || box.contains(ae)){
+            try { imgs[idx].focus({ preventScroll: true }); } catch(e){}
+          }
+        }
+      }).observe(box, { attributes: true, attributeFilter: ['class'] });
+    }
+  })();
+
+  /* 4. 「可以馬上做的事」做成可勾選清單（記錄只存在這個瀏覽器）；這一節有三組清單 */
+  (function(){
+    var h = document.getElementById('sec-10');
+    if(!h) return;
+    var lists = [], el = h.nextElementSibling;
+    while(el && el.tagName !== 'H2'){
+      if(el.matches && el.matches('ol.takeaways')) lists.push(el);
+      el = el.nextElementSibling;
+    }
+    if(!lists.length) return;
+    var key = 'kurtz-allin-actions-v1', saved = {};
+    try { saved = JSON.parse(window.localStorage.getItem(key) || '{}') || {}; } catch(e){ saved = {}; }
+    var items = [];
+    lists.forEach(function(list){
+      list.classList.add('action-list');
+      Array.prototype.forEach.call(list.children, function(li){ items.push(li); });
+    });
+    var status = document.createElement('p');
+    status.className = 'action-status';
+    status.setAttribute('aria-live', 'polite');
+    function refresh(){
+      var done = items.filter(function(li){ return li.classList.contains('is-done'); }).length;
+      status.textContent = '已勾 ' + done + ' / ' + items.length + '。勾選記錄只存在這台裝置的瀏覽器，不會上傳。';
+    }
+    items.forEach(function(li, i){
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.id = 'act-' + i;
+      cb.checked = !!saved[i];
+      var label = document.createElement('label');
+      label.htmlFor = cb.id;
+      while(li.firstChild) label.appendChild(li.firstChild);
+      li.appendChild(cb);
+      li.appendChild(label);
+      if(cb.checked) li.classList.add('is-done');
+      cb.addEventListener('change', function(){
+        saved[i] = cb.checked;
+        li.classList.toggle('is-done', cb.checked);
+        try { window.localStorage.setItem(key, JSON.stringify(saved)); } catch(e){}
+        refresh();
+      });
+    });
+    var last = lists[lists.length - 1];
+    last.parentNode.insertBefore(status, last.nextSibling);
+    refresh();
+  })();
+
+  /* 5. 浮動工具列：播放器、譯本、回到頂部 */
+  (function(){
+    dock = document.createElement('div');
+    dock.className = 'float-dock';
+    dock.setAttribute('role', 'group');
+    dock.setAttribute('aria-label', '閱讀工具');
+    function link(href, text, title){
+      var a = document.createElement('a');
+      a.href = href; a.textContent = text; a.title = title;
+      return a;
+    }
+    dock.appendChild(link('player.html', '播放器', '中英雙語字幕同步播放器'));
+    dock.appendChild(link('translation-zh.html', '譯本', '全文繁中譯本'));
+    var top = document.createElement('button');
+    top.type = 'button';
+    top.setAttribute('aria-label', '回到頂部');
+    top.textContent = '↑';
+    top.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+    dock.appendChild(top);
+    document.body.appendChild(dock);
+    dock.addEventListener('focusin', function(){ dock.classList.add('is-shown'); });
+  })();
+
+  /* 6. 表格只在真的會左右捲動時才標示可捲動 */
+  function syncTables(){
+    Array.prototype.forEach.call(document.querySelectorAll('.table-scroll'), function(t){
+      if(t.scrollWidth > t.clientWidth + 2){
+        t.setAttribute('tabindex', '0');
+        t.setAttribute('aria-label', '表格（可左右捲動）');
+      } else {
+        t.removeAttribute('tabindex');
+        t.setAttribute('aria-label', '表格');
+      }
+    });
+  }
+  syncTables();
+  window.addEventListener('resize', syncTables, { passive: true });
+
+  /* 7. 內文圖進場（沒有 IntersectionObserver 或偏好減少動態時不啟用） */
+  if(!reduce && 'IntersectionObserver' in window){
+    var figs = Array.prototype.slice.call(document.querySelectorAll('figure.section-figure'));
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+    doc.classList.add('js-reveal');
+    figs.forEach(function(f){
+      if(f.getBoundingClientRect().top < window.innerHeight) f.classList.add('is-in');
+      else io.observe(f);
+    });
+    window.addEventListener('beforeprint', function(){ figs.forEach(function(f){ f.classList.add('is-in'); }); });
+  }
+
+  onScroll();
+})();
+
+</script>
+</body>
+</html>

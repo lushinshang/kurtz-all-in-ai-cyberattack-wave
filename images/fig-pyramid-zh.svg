@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif">
+<title>對手金字塔被壓平（Kurtz 的比喻）</title>
+<desc>依 Kurtz 的說法重畫的示意。左邊是原本的金字塔，由下到上是駭客行動主義者、網路犯罪、國家級，頂端是 agent；往上人越少、技術越成熟，往下人越多、技術越不成熟。右邊是有了 agent 之後：三層並排在同一高度，都站在 agent 上面，能力門檻被拉平。這是比喻，不是量測。</desc>
+<rect width="960" height="540" fill="#f9f7f4" data-ignore="1"/>
+<text x="230" y="74" font-size="30" fill="#1f2430" font-weight="700" text-anchor="middle">原本</text>
+<text x="685" y="74" font-size="30" fill="#1f2430" font-weight="700" text-anchor="middle">有了 agent 之後</text>
+<text x="230" y="118" font-size="18" fill="#5c6370" text-anchor="middle">人越少、技術越成熟</text>
+<polygon points="230.0,130.0 230.0,130.0 279.8,214.0 180.2,214.0" fill="#b23a2e" stroke="#f9f7f4" stroke-width="3" stroke-linejoin="round"/>
+<text x="230" y="202" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">agent</text>
+<polygon points="180.2,214.0 279.8,214.0 315.3,274.0 144.7,274.0" fill="#d9b872" stroke="#f9f7f4" stroke-width="3" stroke-linejoin="round"/>
+<text x="230" y="258" font-size="20" fill="#1f2430" text-anchor="middle">國家級</text>
+<polygon points="144.7,274.0 315.3,274.0 353.3,338.0 106.7,338.0" fill="#e6cf9f" stroke="#f9f7f4" stroke-width="3" stroke-linejoin="round"/>
+<text x="230" y="322" font-size="20" fill="#1f2430" text-anchor="middle">網路犯罪</text>
+<polygon points="106.7,338.0 353.3,338.0 390.0,400.0 70.0,400.0" fill="#f0e4cc" stroke="#f9f7f4" stroke-width="3" stroke-linejoin="round"/>
+<text x="230" y="384" font-size="20" fill="#1f2430" text-anchor="middle">駭客行動主義者</text>
+<line x1="48.0" y1="400.0" x2="48.0" y2="148.0" stroke="#5c6370" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M48.0 134.0 L56.0 148.0 L40.0 148.0 Z" fill="#5c6370"/>
+<text x="230" y="436" font-size="18" fill="#5c6370" text-anchor="middle">人越多、技術越不成熟</text>
+<line x1="380.0" y1="270.0" x2="426.0" y2="270.0" stroke="#5c6370" stroke-width="4" stroke-linecap="round"/>
+<path d="M440.0 270.0 L426.0 278.0 L426.0 262.0 Z" fill="#5c6370"/>
+<rect x="450" y="210" width="146" height="130" rx="8" fill="#f0e4cc" stroke="#ffffff" stroke-width="3"/>
+<text x="523" y="282" font-size="18" fill="#1f2430" text-anchor="middle">駭客行動主義者</text>
+<rect x="612" y="210" width="146" height="130" rx="8" fill="#e6cf9f" stroke="#ffffff" stroke-width="3"/>
+<text x="685" y="282" font-size="18" fill="#1f2430" text-anchor="middle">網路犯罪</text>
+<rect x="774" y="210" width="146" height="130" rx="8" fill="#d9b872" stroke="#ffffff" stroke-width="3"/>
+<text x="847" y="282" font-size="18" fill="#1f2430" text-anchor="middle">國家級</text>
+<rect x="450" y="348" width="470" height="60" rx="8" fill="#b23a2e" stroke="none" stroke-width="0"/>
+<text x="685" y="388" font-size="24" fill="#ffffff" font-weight="700" text-anchor="middle">agent</text>
+<text x="685" y="446" font-size="22" fill="#1f2430" font-weight="700" text-anchor="middle">能力門檻被拉平</text>
+<rect x="400" y="474" width="160" height="38" rx="19" fill="#f3e8d0" stroke="#b07a1e" stroke-width="2"/>
+<text x="480" y="500" font-size="19" fill="#1f2430" text-anchor="middle">Kurtz 的比喻</text>
+</svg>

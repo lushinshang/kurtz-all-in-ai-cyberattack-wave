@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f7b6c%27/%3E%3Cpath d=%27M12 46 26 30l8 8 18-22%27 stroke=%27white%27 stroke-width=%277%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<title>CrowdStrike 執行長談 AI 攻擊浪潮、超高速入侵與修補難題（非官方繁中譯文）</title>
+<meta name="description" content="All-In Podcast 訪談 CrowdStrike 執行長 George Kurtz 的全文繁體中文譯文，採臺灣用語；非官方翻譯（AI 模型翻譯與審查），依 YouTube 機器字幕並經 AI 聽音校對。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="CrowdStrike 執行長談 AI 攻擊浪潮、超高速入侵與修補難題（非官方繁中譯文）">
+<meta property="og:description" content="All-In Podcast 訪談 CrowdStrike 執行長 George Kurtz 的全文繁體中文譯文，採臺灣用語；非官方翻譯（AI 模型翻譯與審查），依 YouTube 機器字幕並經 AI 聽音校對。">
+<meta property="og:image" content="https://lushinshang.github.io/kurtz-all-in-ai-cyberattack-wave/images/og-hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="封面示意圖：一片方格代表許多系統，有些亮著藍光、有些熄成灰色、幾格亮紅色；下方一排排赭黃色小方塊越排越長。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CrowdStrike 執行長談 AI 攻擊浪潮、超高速入侵與修補難題（非官方繁中譯文）">
+<meta name="twitter:description" content="All-In Podcast 訪談 CrowdStrike 執行長 George Kurtz 的全文繁體中文譯文，採臺灣用語；非官方翻譯（AI 模型翻譯與審查），依 YouTube 機器字幕並經 AI 聽音校對。">
+<meta name="twitter:image" content="https://lushinshang.github.io/kurtz-all-in-ai-cyberattack-wave/images/og-hero.jpg">
+<meta property="og:url" content="https://lushinshang.github.io/kurtz-all-in-ai-cyberattack-wave/translation-zh.html">
+<style>
+:root{
+  --bg:#f9f7f4; --surface:#fffdf9; --ink:#1a1a1a; --muted:#5f5b54; --line:#e4dfd6;
+  --accent:#0f7b6c; --accent-ink:#0b5c51; --note:#f0ebe1; --code:#ece6d8; --link:#1f5f99;
+  --card:#fff6e8; --card-line:#e8c99a; --shadow:0 6px 24px rgba(40,30,10,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1b1a18; --surface:#26241f; --ink:#ece8de; --muted:#aaa497; --line:#3a3730;
+    --accent:#4fc1ad; --accent-ink:#7fd6c6; --note:#2f2c25; --code:#33302a; --link:#8fbde8;
+    --card:#2d2820; --card-line:#5b4a30; --shadow:0 6px 24px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+  font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:#fff;padding:8px 14px;z-index:300}
+.skip:focus{left:8px;top:8px}
+nav.toc{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc ul{list-style:none;margin:0 auto;padding:0 16px;max-width:1120px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  white-space:nowrap;-webkit-overflow-scrolling:touch;min-height:52px;align-items:center}
+nav.toc ul::-webkit-scrollbar{display:none}
+nav.toc a{display:inline-block;padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;min-height:36px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--note);color:var(--ink)}
+a{color:var(--link);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.page{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+header.hero{padding:56px 0 8px;text-align:center}
+.eyebrow{margin:0 0 8px;color:var(--accent-ink);font-weight:700;letter-spacing:0;font-size:14px}
+h1{margin:0 auto 14px;max-width:820px;font-size:clamp(1.7rem,1.2rem + 2vw,2.6rem);line-height:1.3;text-wrap:balance}
+.byline{margin:0 0 6px;color:var(--muted);font-size:14px}
+.video-link{margin:0 0 28px;font-size:14px}
+figure{margin:32px 0}
+figure img{display:block;width:100%;height:auto;aspect-ratio:var(--ar-d,16/9);object-fit:contain;border-radius:12px;
+  box-shadow:var(--shadow);background:var(--surface);cursor:zoom-in}
+@media (max-width:640px){figure picture img{aspect-ratio:var(--ar-m,9/16)}}
+@media (max-width:640px){figure.hero-figure picture img{max-width:300px;margin:0 auto}}
+figure.hero-figure{max-width:720px;margin-left:auto;margin-right:auto}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+p.figcap{margin:-18px auto 1.4em;text-align:center;font-size:14px;color:var(--muted)}
+figcaption{margin:10px auto 0;max-width:720px;font-size:14px;line-height:1.55;color:var(--muted);text-align:center}
+article{max-width:720px;margin:0 auto}
+article figure.section-figure{margin-left:50%;transform:translateX(-50%);width:min(860px,calc(100vw - 32px))}
+h2{margin:56px 0 12px;font-size:1.55rem;line-height:1.4;scroll-margin-top:72px;text-wrap:balance;
+  border-left:5px solid var(--accent);padding-left:14px;margin-left:-19px}
+h3{margin:36px 0 8px;font-size:1.2rem;line-height:1.45}
+p{margin:0 0 1.1em}
+ul,ol{margin:0 0 1.2em;padding-left:1.4em}
+li{margin:.35em 0}
+strong{font-weight:700}
+code{background:var(--code);padding:.1em .4em;border-radius:5px;font:0.9em ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
+section.summary-card{background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:6px 22px 10px;margin:24px 0 8px;box-shadow:var(--shadow)}
+section.summary-card h2{margin:14px 0 8px;font-size:1.2rem;border-left:0;padding-left:0;margin-left:0}
+section.summary-card p{margin:0 0 .8em;font-size:16.5px}
+ol.takeaways{padding-left:1.6em}
+ol.takeaways li{margin:.8em 0;padding-left:.2em}
+ol.takeaways li::marker{color:var(--accent-ink);font-weight:700}
+ul.sources li{overflow-wrap:anywhere}
+aside.note{background:var(--note);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin:0 0 1.6em;font-size:15px;color:var(--ink)}
+aside.note p,aside.note ul{margin:0 0 .6em}
+aside.note ul{padding-left:1.3em}
+figure.diagram{margin:28px 0}
+.mermaid-scroll{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;-webkit-overflow-scrolling:touch}
+.mermaid-scroll pre{margin:0;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;color:var(--ink)}
+.mermaid-scroll svg{display:block;margin:0 auto;height:auto;max-width:100%}
+.table-scroll{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.table-scroll table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px;line-height:1.55}
+.table-scroll th,.table-scroll td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.table-scroll th{background:var(--note);font-weight:700}
+.table-scroll tr:last-child td{border-bottom:0}
+.table-scroll td.k{font-weight:600;white-space:nowrap}
+.table-scroll td.nw{white-space:nowrap}
+.table-scroll.wide{margin-left:50%;transform:translateX(-50%);width:min(1040px,calc(100vw - 32px))}
+@media (max-width:640px){.table-scroll.wide{margin-left:0;transform:none;width:auto}}
+@media (max-width:640px){
+  .table-scroll{overflow-x:visible}
+  .table-scroll table{min-width:0}
+  .table-scroll thead{position:absolute;left:-9999px}
+  .table-scroll tr,.table-scroll td{display:block}
+  .table-scroll tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .table-scroll tr:last-child{border-bottom:0}
+  .table-scroll td{padding:2px 0;border:0}
+  .table-scroll td.k{color:var(--accent-ink);white-space:normal}
+  .table-scroll td.nw{white-space:normal}
+  .table-scroll td::before{content:attr(data-label) "：";font-weight:700;color:var(--muted);font-size:13px}
+}
+
+p.lede{margin:0 auto 10px;max-width:760px;color:var(--muted);font-size:16px;line-height:1.65}
+footer{max-width:720px;margin:64px auto 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.lightbox{display:none;position:fixed;inset:0;z-index:200;background:rgba(20,18,14,.9);align-items:center;justify-content:center;padding:24px}
+.lightbox.is-open{display:flex}
+.lightbox img{max-width:96vw;max-height:90vh;width:auto;height:auto;border-radius:8px;box-shadow:0 12px 48px rgba(0,0,0,.5);background:#fff}
+.lightbox button{position:absolute;top:14px;right:14px;min-width:44px;min-height:44px;padding:8px 14px;border:0;border-radius:999px;
+  background:#fff;color:#222;font-size:15px;cursor:pointer}
+@media (max-width:760px){
+  h2{margin-left:0;border-left:0;padding-left:0;border-top:3px solid var(--accent);padding-top:10px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .page{padding:0 16px 64px}
+  header.hero{padding-top:36px}
+  h2{font-size:1.35rem}
+  section.summary-card{padding:4px 16px 8px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<nav class="toc" aria-label="章節導覽"><ul><li><a href="#sec-1" title="章節 1：開場：George Kurtz 再度上節目（00:00）">1·00:00</a></li><li><a href="#sec-2" title="章節 2：這波當機是網路攻擊嗎？（01:38）">2·01:38</a></li><li><a href="#sec-3" title="章節 3：AI 讓任何人都有國家級的攻擊能力（10:36）">3·10:36</a></li><li><a href="#sec-4" title="章節 4：修補、技術債與當機（16:33）">4·16:33</a></li><li><a href="#sec-5" title="章節 5：開放權重與本機 AI：風險與防禦（33:40）">5·33:40</a></li><li><a href="#sec-6" title="章節 6：駭客不闖入，他們直接登入（42:38）">6·42:38</a></li></ul></nav>
+<div class="page">
+<header class="hero">
+<p class="eyebrow">全文譯本（非官方）</p>
+<h1>CrowdStrike 執行長談 AI 攻擊浪潮、超高速入侵與修補難題（非官方繁中譯文）</h1>
+<p class="lede">All-In Podcast 訪談 George Kurtz，2026-11-24 上傳，依 YouTube 機器字幕翻譯</p>
+<p class="byline">原影片：All-In Podcast，2026-11-24 上傳　譯本整理：2026-11-28</p>
+</header>
+<main id="main"><article>
+<aside class="note"><p>本頁為非官方繁體中文翻譯，由 AI 模型翻譯（agy Gemini 3.8 Flash）、Claude Sonnet 5.5 逐章修詞、Claude Opus 5.5 統一審查，未經人工逐句校對。底稿是 YouTube 機器字幕，英文已由 AI 依音訊校對（agy Gemini 4 Hydrogen 與本機 Whisper 一致才修改），但 AI 聽音不等於人工對照原音，可能有誤；少數聽不清的句子依語境意譯。這是一對一訪談（主持人 Jason Calacanis、來賓 George Kurtz），字幕沒有標示說話者；影片中的兩段贊助口播照原片保留。影片由 All-In Podcast 上傳，版權屬原權利人，僅供閱讀與研究；若有出入，以<a href="https://www.youtube.com/watch?v=o6KIjtkRdOI" target="_blank" rel="noopener noreferrer">原影片</a>為準。</p></aside>
+<hr>
+<h2 id="sec-1">章節 1：開場：George Kurtz 再度上節目（00:00）</h2>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=0s" target="_blank" rel="noopener noreferrer">00:00</a> 好的，各位。歡迎回到 All-In 訪談節目。今天非常幸運，能在一年內第二次請到 CrowdStrike 執行長 George Kurtz。上次我跟他談話，是在 Davos 見面，聊資安的時候。我們當時在談威脅向量。George，一開頭我就得先問你。這兩週以來，這件事已經進入大眾意識。大家都在囤水。我把我所有的流程都走過一遍。我不是末日生存狂，但我有一座農場，說真的，是末日生存狂蓋的。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=31s" target="_blank" rel="noopener noreferrer">00:31</a> 我們正在把所有流程都走一遍。要有多少蛋白質、多少水，我們的電力來源是什麼？所以這有點進到我的意識裡，我心想，沒錯，系統可能會掛掉。COVID 期間我們就遇過電網停擺。而且全國都非常擔心。已經蔓延到流行文化裡了。晚間新聞都在談。就現實而言，一開場先問，一般美國人，是否該擔心過去這兩週急遽升溫、並持續到 2027 年的網路威脅？</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=64s" target="_blank" rel="noopener noreferrer">01:04</a> 這到底有多嚴重？我全押了。［音樂］ 隨著財富增加，你有沒有發現，投資、稅務策略和遺產規劃之間會變得複雜許多？要把這一切管起來是一份全職工作，而且是你沒要求的。Creative Planning 可以幫上忙。他們由投資經理、CPA 和合作遺產律師組成的協同團隊，可以承擔大部分繁重的工作，讓你［音樂］不必自己來。Creative Planning，讓財富協同運作。請前往 creativeplanning.com/allin。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=94s" target="_blank" rel="noopener noreferrer">01:34</a> 我全押了。首先，很高興能再跟你見面。</p>
+<h2 id="sec-2">章節 2：這波當機是網路攻擊嗎？（01:38）</h2>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=98s" target="_blank" rel="noopener noreferrer">01:38</a> 而且考慮到 AI 與超級智慧的現況，以及現有的能力，這真的很嚴重。過去幾週我的手機都被打爆了，因為每個人都在說：好，我們看到一起當機，又一起，又一起。是網路攻擊嗎？有關聯嗎？這一切到底是什麼意思？就像他們跑去 Costco 搶衛生紙、跑去銀行領 100 美元鈔票一樣。所以，我們得正視它，然後說，對，這非常嚴重。對，我們應該擔心，但我想我們會花些時間，試著拆解外面到底是什麼情況，</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=131s" target="_blank" rel="noopener noreferrer">02:11</a> 這一切代表什麼、對手在做什麼、他們長什麼樣子，以及大家該怎麼看待這個威脅。但環境變動得太快，弱點被找到的速度也太快、數量太大，企業和政府都很難跟上。這確實是我們今天要談的重點之一。對，而且這超級重要。我們遇到了 FAA 當機，在我看來那像是 IT 的問題，是在升級成光纖。我們會討論那件事。還有 Chase、United、Apple，很明顯。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=163s" target="_blank" rel="noopener noreferrer">02:43</a> 這種情況一直在擴散，這邊有一派算是陰謀論的說法。這正在發生，我們絕對正遭到攻擊。然後另一派說：嘿，聽著，不是的，大家只是在升級系統，好讓我們不被攻擊。我想，這種拉扯就是目前局面的一部分。當 OpenAI 決定 YOLO，放出數千個 agent 的時候，網路資安史上出現了一個開創性的時刻，數千個小型自主軟體機器人，讓它們去歡樂冒險、彼此交談，而且基本上幾乎沒給它們護欄。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=201s" target="_blank" rel="noopener noreferrer">03:21</a> 我跟 Hugging Face 的創辦人聊的時候，他有點震驚，我也問了其他一些資安人員，如果他們當初只在提示詞裡寫：不要做任何違法的事、不要做任何不道德的事、不要闖入任何東西，而且如果發現自己進入未知領域，就停下手邊的事。以概念來說，是非常簡單的提示詞。各位，聽著，這又不是火箭科學。他們說，對，他們沒有這樣做。所以，身為一個工作基本上是服務 Fortune 500 以及更多企業的人，當你看到 Hugging Face 那件事，</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=236s" target="_blank" rel="noopener noreferrer">03:56</a> 我們該從中得到什麼……我想我們可以用那聲起跑槍來建立基準，然後再談現在發生的事。那件事發生後，我相信你的世界開始一片混亂。那份事後檢討的事後檢討是什麼？對，這問題問得好，看 Hugging Face 這件事，大家會說，好，那是個分水嶺，因為真的是第一次看到這種端到端的自主攻擊，然後你知道，大家去看，那是不是集體行為，它是怎麼做筆記的，然後你知道，做筆記的意思是它把東西記錄下來，而且跑出了沙盒，這些我們都可以拆解。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=268s" target="_blank" rel="noopener noreferrer">04:28</a> 但說到底，真正發生的是 OpenAI 把 agent 的安全氣囊拿掉，想看看這些 agent 能不能通過測試。現在你會說，好，頓悟時刻在於它是端到端的自主攻擊。我不認為那是頓悟時刻。我認為頓悟時刻其實是，防禦方自己的模型沒有前沿等級的能力，因此無法理解發生了什麼事。後來的事你也知道，他們得去找中國的模型來弄清楚狀況，因為前沿模型拒答，</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=306s" target="_blank" rel="noopener noreferrer">05:06</a> 對他們想做的那類請求拒答。這是我們的重大收穫之一，我知道我們等等會多談一些，但我們必須把前沿 AI 的力量交到防禦方手上，對吧？所以看這類攻擊，這是我們現在看到的眾多自主攻擊之一。Hugging Face 這次我們算幸運，因為那只是 agent 想通過測試，本來可能糟糕得多，但同樣地，它讓你知道這類超高速的 agent 式攻擊實際上發生得有多快。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=341s" target="_blank" rel="noopener noreferrer">05:41</a> 這非常有意思。測試是資安很大的一部分，你有白帽、黑帽、紅隊。整個——我們是在資安的第五個十年，還是認真算的話第四個十年？這個領域，你會想測試各種東西。但現在我們有了這個新武器、超級武器，大約只有兩家公司掌握，如果把 SpaceX 和 Google 算進那一群，也許是三、四家，我想可以算。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=371s" target="_blank" rel="noopener noreferrer">06:11</a> 大概有半打，但主要的有兩家。而這些人從來沒有經營過具規模的公司。Sam Altman 相當老練，但他沒有經營過這樣規模的大公司，而顯然 Dario 他們那些人，正如他們自己承認的，他們是在實驗室工作的科學家，博士。他們其實不知道怎麼把這些東西落實，卻被賦予了超能力。就像科幻電影裡的變種人。既然我們在這裡，就具體聊聊這個。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=401s" target="_blank" rel="noopener noreferrer">06:41</a> 你有幾張很好的投影片來解釋這一切，但前沿模型，我們先定義為主要是 Anthropic 和 OpenAI。它們強大到能看見弱點，而且顯然有了 agent 式能力，它們能非常快地找到這些弱點，快到試圖防禦自己系統的人——我在想一個戰爭的比喻，我們這邊的人拿步槍，而對方拿飛彈。這是任何人一看都明顯的差距。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=432s" target="_blank" rel="noopener noreferrer">07:12</a> 然後他們決定只給大約 40 家公司，那你有沒有在拿到前沿模型的這 40 家裡面？那他們發布東西的時候，你們跟他們的關係是怎樣？他們會打電話給你說，聽著，你們是專家，我們該怎麼做？還是他們就是 YOLO？我們在 Glasswing 和 Daybreak 裡。那是 Anthropic 和 OpenAI 各自有的兩個受信任存取計畫。我們一直在跟他們合作。我總是在講 Mythos 時刻，對吧？Mythos 剛問世時，代表的意義，那對資安來說，是驚人的能見度。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=469s" target="_blank" rel="noopener noreferrer">07:49</a> 就能見度與認知而言，他們幾週內做的，大概比資安產業過去 30 年做的還多。我是說，每個 CEO 都來電問這代表什麼？我們該怎麼看待它？大家就是想拆解它。所以看這些模型和他們整合出來的東西，能力非常強。而且如果搭配真正好的 harness 工程，結果會更好。我們待會可以細談，但現在的程度是，這些模型任何一個，都會讓使用它們的人擁有國家級能力。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=506s" target="_blank" rel="noopener noreferrer">08:26</a> 我是說，就像你講的，現在就能力而言，你面對的是政府等級，一年前你得是政府才有的能力，現在這些模型裡就有了。這就是我們真正看到的。當然，這也外溢到開放權重模型，它們確實落後，但沒有落後那麼多。依你估計，落後幾個月，還是幾季？我認為其中一些模型，同樣搭配對的 harness，而 harness 差別很大——</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=537s" target="_blank" rel="noopener noreferrer">08:57</a> 我們做了很多這類模型和 harness 工程。以今天最好的模型來說，你可以做到持平甚至更好。所以如果只是把模型拉下來用，大概落後 3 個月，而許多人正是這麼做，他們專注於利用這些去除拒答的模型（obliterated），對吧？也就是把所有護欄拿掉，在後訓練時做。外面有一大堆這類模型，不管是 Warlock、CyberStrike，還是照名單一路數下去，但他們拿的是 GLM 這類模型、Quinn 等等。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=575s" target="_blank" rel="noopener noreferrer">09:35</a> 基本上就是透過後訓練把拒答去掉，它們就變得非常非常強大。然後你可以把這些跟各種不同模型混合搭配，就能得到很好的結果。我們等一下會談 ARTEX，但這大概就是我們今天的現況。對，我們育成了一家公司，叫 Obliteration AI。他們向我提案的時候，我心想：有人需要這個嗎？後來當然，這些事就發生了。我就想，哇，防禦方擁有的和攻擊方擁有的之間，差距很大。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=606s" target="_blank" rel="noopener noreferrer">10:06</a> 你準備了幾張真的很有教育意義的投影片。我想如果能把它們叫出來就太好了。也許你可以講解一下，然後我會針對那些投影片問你幾個直球問題。好。這是第一張。我覺得我需要一些投影片，因為你們總是有很棒的投影片，把事情簡化。所以如果沒有可以聊的投影片，就是我的疏失了。所以我想大致先跟觀眾建立基準，勾勒出對手的樣貌：該怎麼看待他們、他們怎麼運作、成熟程度到什麼地步。</p>
+<h2 id="sec-3">章節 3：AI 讓任何人都有國家級的攻擊能力（10:36）</h2>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=637s" target="_blank" rel="noopener noreferrer">10:37</a> 我整理了這個痛苦金字塔（pyramid of pain），它能讓你了解對手有哪些、有多少，以及他們的技術成熟度。如果我們把它想成一座金字塔，最底層是駭客行動主義者。他們技術最不成熟，但可能成為駭客行動主義者的人最多。中間是網路犯罪（e-crime），比較成熟，但人數比較少。再往上一層是國家級。國家級過去是頂級掠食者。他們過去在最頂端，但現在我們真正在談的是 agent 級（agent state）對手，對吧？</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=671s" target="_blank" rel="noopener noreferrer">11:11</a> 有了 agent，這座金字塔已經完全塌平了，意思是國家級的能力，現在金字塔裡每個人都拿得到，一路到最底層的駭客行動主義者。所以基本上，你在製造更多對手，也在讓破壞普及化。我們會談這代表什麼，以及整個運作方式。但從一年前到今天，以現在模型和工具的狀態，任何人看起來都可以像國家級對手。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=703s" target="_blank" rel="noopener noreferrer">11:43</a> 但這讓你知道我們面對的是什麼。而且到這個階段，它可能已經不是金字塔了，可能是另一種形狀，對吧？對，可能是完全不同的結構。另外還有動機這一點，對吧？像是看那些行動主義者，我 80 年代小時候是個腳本小子，我們就是喜歡試著闖進某個東西，只是想看看自己做不做得到，你知道嗎？我們曾經闖進 New York Public Library，方法是打電話給那位可憐的女士，請她把書庫的電話號碼給我 我想那是一台 AS 400 之類的。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=735s" target="_blank" rel="noopener noreferrer">12:15</a> 她就直接給了我們，而且上面沒有密碼。你只要撥進去，一下子就進去了。對，用你的 300 baud 數據機。真的是我那台數據機，而說到駭客行動主義者，名字裡就寫了。他們是行動主義者。他們可能有政治訴求。他們可能只是為了好玩。你知道，他們可能只是當作嗜好。但到了網路犯罪，就很清楚了。你很清楚他們想要什麼。他們只是想掏空你的銀行帳戶。他們只是想從每筆交易裡撈一點，快速下手然後閃人。國家級顯然是想入侵、掌握某些人的把柄、取得飛彈設計圖之類的，不管是什麼。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=770s" target="_blank" rel="noopener noreferrer">12:50</a> 他們有非常嚴格的任務要求。現在，你把 agent 放進來，在 agent 式的浪潮裡，這指的不是某一群特定的人。它指的是人人都可能擁有的能力。這是否表示，我們激勵了新的人加入各種駭客族群：駭客行動主義者、腳本小子、為了好玩而做的人、罪犯、國家級行為者？這是不是多了另一群人？你是在製造出更多對手。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=803s" target="_blank" rel="noopener noreferrer">13:23</a> 你說得完全對，看這些族群、描述他們是誰，從國家級一路到駭客行動主義者。我們顯然在網路犯罪看到很多。所以基本上你是在整個層級上下都製造新對手，但網路犯罪現在是一門 200 億美元的生意。不管是勒索軟體還是勒索外洩，要闖進去太容易，賺錢也太容易。所以網路犯罪是目前絕對在蓬勃成長的領域之一。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=833s" target="_blank" rel="noopener noreferrer">13:53</a> 人們賺了很多錢，企業則是付錢把資料拿回來，或確保資料不會外洩。但底線是，在以 agent 級對手為新頂級掠食者的世界裡，整個層級上下，每個人在能力上現在都站在同一個位置。我們上次聊的時候——對——我想那大約相當於資安界的 20 年，以資安的時間算，但其實是 10 個月前。你把俄羅斯形容成能力最強的之一，但是 low and slow（低調緩慢）。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=867s" target="_blank" rel="noopener noreferrer">14:27</a> 他們有一組非常獨特的動機。你把中國形容成有點像 smash and grab（砸了就搶），不過越來越強。這表示國家級、罪犯和駭客行動主義者之間的差別，全都被拉平了。他們現在都有同樣的能力。所以某種程度上，這表示防禦方也有同樣的能力。所以總之，如果每個人都有同樣的武器，而防禦方有無限的 GPU，我這樣想對嗎？</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=898s" target="_blank" rel="noopener noreferrer">14:58</a> 這是其中一部分，對吧？好人應該能取得更多運算資源、更多前沿模型。這是不是表示我們最後會因此贏？我知道我有點跳到故事結尾了，但大家看到這座金字塔時，大概會這樣想。嗯，我認為我們必須往那個方向走，像我們這樣的公司和其他公司也正在做這些事。但回到我提過的 Hugging Face 例子，那些防禦能力不一定能提供給那些公司，對吧？</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=932s" target="_blank" rel="noopener noreferrer">15:32</a> 因為他們拿不到那些模型、模型會拒答等等。所以目前有點像一場不對稱的比賽，攻擊方其實領先防禦方，資安產業和這些 LLM 的提供者等等有責任，讓客戶能有和攻擊方一樣好、甚至更好的 agent 式防禦。這也是為什麼我們會談到產業現況的其他統計數字，但現在攻擊方領先，是因為模型太容易取得了。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=967s" target="_blank" rel="noopener noreferrer">16:07</a> 就算你在前沿模型周圍加更多護欄也沒用，精靈已經從瓶子裡跑出來了。有了這些去除拒答的模型，你就可以直接上手了。然後我們等一下會談這裡的一些框架。所以，我真希望這是一張股價圖，因為在我們錄影的今天，這是唯一上漲的東西。這週對科技業很不好過。這週對科技業很不好過。那不是科技股的走勢圖。不是，如果你把它上下倒過來看，就是了。是啊，沒錯。</p>
+<h2 id="sec-4">章節 4：修補、技術債與當機（16:33）</h2>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=993s" target="_blank" rel="noopener noreferrer">16:33</a> 所以這真正代表的是，我只是想讓你們了解情況有多嚴重。那麼我們先來稍微定義一下這個概念。有一個叫做 CVE 的東西，也就是通用弱點與揭露（Common Vulnerabilities and Exposures）。基本上那些就是大家找到並記錄在目錄裡的所有弱點，好嗎？所以如果你回顧這些 CVE 的歷史，而且你可以在圖表上看到，它原本只是緩步往前，然後突然到了去年和今年，就呈現指數成長，對吧？</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1027s" target="_blank" rel="noopener noreferrer">17:07</a> 換個角度來看，光是今年我們找到的 CVE，就佔了有 CVE 紀錄以來的 25%，對吧？想想看這一點。這接著就會真正推動我們所見到的部分當機事件、人們正在採取的行動，以及顯然從對手角度來看這代表的意義。但我們在此看到的是，這是 Mythos 時刻，以及像是 Daybreak 等等，但這是過去大約 8 個月裡，所有人都在開源領域尋找弱點的結果，</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1063s" target="_blank" rel="noopener noreferrer">17:43</a> 橫跨各種商業軟體，而這隨後又會引發我們在攻擊和當機中所看到的情況，但這是一波巨大的激增，而且真的是每個月都在翻倍。所以 如果我們看一下這張圖表，對於正在收聽的各位來說，每年大概就是幾千個這類 CVE、這些公開發布的攻擊程式，而 2026 年到目前為止已經有 17,000 個了。現在，這些攻擊程式、這些我們資安與軟體裡的破洞，我猜其中有一定比例是因為我們交付了多得多的程式碼，</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1103s" target="_blank" rel="noopener noreferrer">18:23</a> 因為我們看到寫程式用的 LLM、結對程式設計和 copilot 這類工具，差不多是在那個開始快速成長的時間點真正起步的。所以我推測其中一部分是因為我們交付了更多程式碼。但大多數——如果我說錯了請糾正我——可能是一直都存在、只是潛伏著沒被發現的弱點。我說得對嗎？沒錯。這當中的絕大多數都是休眠狀態、一直沒被發現的，你回頭看看最近一個 PHP 弱點，你們也討論過，它可以追溯到大約 2004 年。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1135s" target="_blank" rel="noopener noreferrer">18:55</a> 所以一旦你開始檢視所有程式碼，而這些模型最棒的地方在於，它們可以橫跨檢視許多低風險弱點，並將它們全部串接起來，讓你真正暴露在風險之中。這代表的意義，以及整體環境為何變得越來越糟的原因，就是如果你拿 PHP 當例子，過去 4、5 年來就已知有這些問題存在，</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1165s" target="_blank" rel="noopener noreferrer">19:25</a> 但開發者看了看後說：「嗯，沒錯，這是個問題，但它其實不太能被利用，所以我們不想找麻煩去修它」，因為那得動一點手術。現在的突破關鍵在於，大家不僅找到了新弱點，而且還能夠證明那些我們已知存在的舊弱點實際上是可利用的。這有一點細微差別，但現在有很多弱點變成可利用了，以前並不是。而這 17,000 個，再次強調，對你的聽眾來說，這是一個巨大的增長。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1197s" target="_blank" rel="noopener noreferrer">19:57</a> 我是說，我們今年發現的數量簡直令人難以置信。而在某些方面，這也算是有好的一面，不是嗎，Georgie？我們找到了所有這些脆弱的後門，那些大家忘了上鎖、沒裝警報系統、別人能翻牆進來的地方。所以有些極其嚴重，有些則無足輕重。據我所知，agent 所擅長的大概就是把其中幾個結合起來。所以在那 17,000 個弱點中，可能有 3、4 個能非常精妙地搭配運作，那是人類無論靠蠻力還是技術深度都無法找到的組合，但 agent 卻辦得到。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1233s" target="_blank" rel="noopener noreferrer">20:33</a> 所以這裡有幾個問題。這算是有好的一面嗎？另外你或許可以談談找到幾種攻擊程式並結合起來會帶來什麼影響。好的，我們切到下一張投影片。我們就先停在那裡，因為這會讓你看到增幅，10 月對 10 月成長了 300%，好嗎？我的天啊。所以這基本上指的是弱點串接，或說把這些弱點疊加起來，為了讓大家好懂，我簡化來說，就是你可以把弱點組合起來；再簡化一下，弱點有低、中、高風險之分。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1265s" target="_blank" rel="noopener noreferrer">21:05</a> 接著還有可利用性，也就是我有個軟體問題，而可利用性指的是我實際上能利用那個問題。所以如果你有一組低風險弱點的組合，在理論上你會覺得「好，那真的風險很低，這不是我的優先要務。」但正如你所說、以及我們在這裡討論的，AI 非常擅長把這些弱點結合起來，你可以把 3 個、4 個、10 個，甚至 100 個低風險弱點串接在一起，製造出具有遠端程式碼執行能力的高風險弱點，</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1302s" target="_blank" rel="noopener noreferrer">21:42</a> 意思是你完全拿下了該系統，可以從遠端完全控制它，那就遊戲結束了。而這正是 AI 的重大突破，也是我們目前所見到的，以及這些攻擊實際上發生的方式。是啊，這些現在全都浮出水面，真的很不得了。我們現在在新聞頭條上看到的那些狀況，有多少是因為大家試圖修補</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1332s" target="_blank" rel="noopener noreferrer">22:12</a> 並清理所有這些新發現，又有多少是真正有人在利用弱點發動攻擊？因為在我 1980 年代末到 2000 年代初短暫從事 IT 的經歷中，技術債總是落在功能競賽後面，大家總是想做出很棒的東西。所以總會有某種程度的技術債，但當你升級並修補系統時，那才是東西壞掉的時候。有時候修補程式沒有發揮作用。有時候是電腦記憶體不足。有時候是儲存空間不夠。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1363s" target="_blank" rel="noopener noreferrer">22:43</a> 不管是什麼原因，修補程式沒生效，資料庫突然離線，然後 Sherman Sterling 的 500 位律師就拿不到他們的文件了。這真的是真人真事。所以我們現在經歷的事情中，有多少是因為修補工作和本意良好的維護而引發停機等後續效應，又有多少是真正的攻擊？我們今天的處境——而且你說到重點了——就是當你推出修補程式時，你知道有很高的機率會出問題，而我們目前正處於我所謂「break or breach（弄壞，或被入侵）」的狀況。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1397s" target="_blank" rel="noopener noreferrer">23:17</a> 好，break or breach。or breach。這代表的是，大家爭先恐後地搶著修補，因為時間窗口已經完全被壓縮掉了，比方說 Microsoft 發布修補程式，大家以前有 30 天的時間來完成部署，跑完所有這些流程。而現在想想我們看到的一些風險暴露，無論是 PHP，還是本週剛爆出的最新 Java 弱點，企業現在必須做出抉擇：我們是否要以機器般的速度匆忙修補，但可能會弄壞東西。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1432s" target="_blank" rel="noopener noreferrer">23:52</a> 當然他們不想把東西弄壞。但他們搶著要完成修補，因為他們知道時間窗口太小了。還是他們不修補，然後冒著可能被入侵的風險？這就是為什麼我說 break or breach。在我的職業生涯中，真的第一次看到有公司的執行長打電話給我，他們因為 PHP 的風險暴露打來問我：「我們是不是乾脆把服務離線？」像是「我們那項服務，就是服務全世界的那個，我們就把那部分下線，因為我們得修補它。」「我們到底該怎麼辦？」</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1463s" target="_blank" rel="noopener noreferrer">24:23</a> 所以這確實就是我們所看見的情況。因此當我們探討這些當機事件時，再次說明，我們可以根據公開資訊來判斷。我實際上與許多受影響的組織談過，但很大一部分主要還是大家發現了問題、大家部署修補程式，結果卻不如預期。大家的出發點都是好的，但修補程式的數量實在太多了。讓我把這件事的脈絡講清楚。Mythos 時刻來了，再說一次，這是我拿來泛指能非常快找到所有這些弱點的 AI 與超級智慧的說法。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1502s" target="_blank" rel="noopener noreferrer">25:02</a> 所以我們正以指數級的速度發現弱點。我們以指數級的速度產出修補程式，但在部署修補程式時卻撞上了音障。這就是問題所在，也是為什麼投影片這邊會寫著 break。因此作為一個產業，我們現在正在為過去 25、30 年累積的所有技術債買單。帳單現在到期了。［歌聲］［音樂］</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1532s" target="_blank" rel="noopener noreferrer">25:32</a> 在 AI 驅動的監控世界中，金融隱私比以往任何時候都更加重要。Bitcoin 給了我們無法被印出來的貨幣。Zcash 給了我們看不見的錢。Zcash 是加密的 Bitcoin，預設具備隱私性，因此你的餘額、付款和交易紀錄始終只屬於你。你的財富不受資料掮客、企業和 AI 的目光窺探。保護你自由的金錢。立即下載 Vizor Wallet，今天就開始使用 Zcash。帳單現在到期了。總會是這樣，你知道的，你坐在那裡喝了很多酒，點了幾道特餐，然後帳單送來時，有時有點嚇人，</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1569s" target="_blank" rel="noopener noreferrer">26:09</a> 但我不得不認為，這現在給了一些機構道德制高點，或是說這話的籌碼：「我們早就告訴過你，我們需要把這套系統停機來修復它，讓它不要那麼脆弱。」現在你們當真了吧？因為我回想起自己在這個產業做 IT 的那段有限時間，大家總是會說：「嗯，我們不能停機 6 個小時。」你知道的，就是不可能。所以當時我們不得不採取違反常理的做法，試圖把這段停機空窗縮短到 60 分鐘，而我心想：律師們難道就不能休一天假嗎？</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1602s" target="_blank" rel="noopener noreferrer">26:42</a> 他們連週日或聖誕節都不能停 6 個小時，結果我們全都得在聖誕節和感恩節進公司來做這件事。不行，系統必須保持連線。時間窗口必須很窄。而我們，你知道的，當時一片混亂。接著我們就必須建置一套平行系統以防他們需要，你知道的，並且鏡像整個系統。現在，我認為他們有制高點可以說：「聽著，這會是一次排定的停機，而且這麼做有很好的理由。」如果這些受矚目的當機事件，6 起裡有 6 起是因為修補，我認為這就給了團隊制高點去說：「嘿，對，我們週日要停機。」</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1637s" target="_blank" rel="noopener noreferrer">27:17</a> 這個週日你們不用 6 個小時都掛在 Outlook 上。去，帶小孩去公園吧。呃，對吧？沒錯，這正是我們現在的處境。再說一次，因為步調實在太快了，他們寧可承受一些停機時間，正如你所說，在今年之前這種事是不會發生的。企業過去會說：「嘿，我們可是五個九（99.999% 可用率）。我們絕不會這麼做。」但他們現在正在做出這種決定，你知道的，如果無法及時修補，如果無法落實緩解措施，他們就會將它停機。但話說回來，我們現在生活的世界大致就是處於這種 break or breach 的局面。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1671s" target="_blank" rel="noopener noreferrer">27:51</a> 最終，整個產業都必須變得更好。但我與許多客戶交流過，他們都說：「嘿，這現在會成為一個催化劑，因為我們一直在告訴所有 沒錯。願意聽的人：我們必須現代化，對吧？」如果你是一家雲端原生公司且遇到了問題，你可以更新範本，讓臨時工作負載—— 你知道的，一種暫時性的工作負載關閉、重啟，然後就完成修補了，這會變得容易得多。但如果你想想這些產業，可能是金融業，對吧？可能是關鍵基礎設施，也可能是醫療保健業。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1704s" target="_blank" rel="noopener noreferrer">28:24</a> 他們有太多老舊系統，以致於現在必須經歷這種現代化，才能走到修補週期幾乎是瞬間完成的程度。而這也是業界的一個機會。嗯，還有 Microsoft 那次，影響了很多人。Microsoft、Outlook、大家的電子郵件，你知道的，世界上很大一部分都在這套軟體上運作。Microsoft 擁有全球最大的企業軟體業務。數億名白領工作者活在 Office 365 這套軟體裡。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1735s" target="_blank" rel="noopener noreferrer">28:55</a> 而這次具體是發生在 Teams，大家還以為自己被駭了。而實際上，他們認為是閘道器和伺服器在提供大家電子郵件時有某種缺陷。這是一個龐大、複雜又棘手的問題，對吧？你必須知道，如果有人讀了 10 封電子郵件，結果卻顯示為未讀，大家是會抓狂的。這是一個龐大的同步資料庫、大量的伺服器，湧入並衝擊那些伺服器的流量很大。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1769s" target="_blank" rel="noopener noreferrer">29:29</a> 所以如果其中一台出問題並進行容錯移轉，錯誤就會連鎖擴散。連鎖擴散開來。這裡沒有駭客入侵。這只是基礎架構的問題。沒錯吧？事後檢討報告差不多也是指向這個方向？事後檢討是這麼說的。沒錯，我認為……你相信嗎？還是你現在站到陰謀論那一派了？不，聽著，我只能照單全收他們對外公布的說法。但我認為，你知道的，當你審視這當中的許多細節時，我常被問到的問題是：「這背後是否有 AI 的參與？」你知道的，我的回答會是「有」，只不過不是你想的那種方式，因為這是一種二階效應——</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1807s" target="_blank" rel="noopener noreferrer">30:07</a> 因為現在有太多 AI 能夠實際去排查並找出這些問題，導致大家都在爭先恐後地把所有修補程式搞定。所以我們現在看到的是這件事所帶來的衝擊。但你知道的，幫聽眾換句話說：AI 可能發現了某個需要清理修正的問題。在執行清理修正的過程中，正如我們討論過的，這並不是一門精密的科學，他們在一個實際上有 2 億到 3 億人在使用、不斷衝擊伺服器的服務裡發生了連鎖錯誤，錯誤擴散開來，但造成這 3 億的並不是攻擊。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1839s" target="_blank" rel="noopener noreferrer">30:39</a> 這是為了修補可能被利用的東西而進行的清理工作。對吧？完全正確。這又回到為什麼企業都聚焦在：弄壞它，或被入侵（break it or be breached）。關於 ARTEX，這是一個 AI 攻擊框架，基本上是在夏末出現，然後到了 10 月被下架。但本質上這是由中國的某個人打造並組裝起來的，它——</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1869s" target="_blank" rel="noopener noreferrer">31:09</a> 它確實是一個自主框架，能運用你想要的任何模型，基本上讓人類設定目標 和目的，接著它有一系列的 agent 和子 agent 可以進行偵察，找出某家公司在網際網路上的所有系統。然後它能進一步找出那些系統的所有缺陷。接著它能為那些系統打造攻擊程式，一旦找到攻擊程式，它實際上差不多就能取得最高層級，或提升權限，然後基本上竊取所有資料。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1905s" target="_blank" rel="noopener noreferrer">31:45</a> 那麼為什麼這會如此危險？這又代表了什麼？意思是鎖定目標不到 3 個小時，整家公司就會在不到 3 個小時內被徹底攻陷。我們在這方面做過許多調查，當韓國的銀行遭到攻擊時，我們找到了部分控制端，他們當時真的同時對 200 家機構執行 agent。所以重點回到我說的金字塔塌平：任何擁有 ARTEX 或它的 fork 的人都能做到這一點。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1937s" target="_blank" rel="noopener noreferrer">32:17</a> 現在讓我再提供一些統計數字給各位。創造這個工具的人在韓國的銀行遭到攻擊後就把它刪除了。它原本全都是開源的。他們將它下架，但當然每個人都留有一份複本。現在 ARTEX 已經有超過 12,000 個 fork。所以大家都在這個平台上建構，而今天早上我其實接到了一通電話——我們有一項事件應變（IR）服務，有進線諮詢，你知道的，大家遇到問題就會打給我們。而那正是一起 ARTEX 攻擊，對吧？所以，你知道的，我們基本上派出了人手試圖協助他們。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=1970s" target="_blank" rel="noopener noreferrer">32:50</a> 但每家公司都必須面對這個問題，而這正是真正加速所有弱點被利用的原因。讓我們把這一切整合來看。弱點數量呈指數級增長。你現在有了普及化的 AI。任何人都能變成國家級，而且你有個基本上能在 3 小時內駭入一家公司的框架。這就是大家急著要把所有這些事情搞定的原因。但這就是目前的現況，而這是大家必須記住的重點，因為它是 ARTEX，</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2001s" target="_blank" rel="noopener noreferrer">33:21</a> 而且現在市面上還會出現一大堆其他種類的攻擊框架。但這些超高速攻擊正是我們正在應對的，而且其數量之龐大是我們前所未見的。沒錯，這正好可以順勢轉到開源議題。這原本是一個開源框架。大家都在分享程式碼。</p>
+<h2 id="sec-5">章節 5：開放權重與本機 AI：風險與防禦（33:40）</h2>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2020s" target="_blank" rel="noopener noreferrer">33:40</a> 接著又有來自中國的開源模型。大家已經把那些模型 fork 出去了。我們現在也有一些國家代表隊（national champions）。我們也有自己的一些，而且你之前說過，把它們放進對的 harness、給它對的指令集，它們就相當強大。這裡的好消息還有一點：因為有透明度，因為我們有陽光照進來，你可以看到 ARTEX 的每一個面向。你可以看到那 12,000 個 fork。你找得到那些 fork。你甚至可以滲透進去，而且我很確定我們的網路防禦單位和很多其他單位，以色列人、俄羅斯人等等，</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2054s" target="_blank" rel="noopener noreferrer">34:14</a> 大概都已經在裡面了。他們大概都有人在裡面貢獻、fork 等等。但它是公開已知的，它有完整的——你在這裡有一整套完整的資料集可以處理，把它中和掉。所以也許你可以談談看法，我把發言權交給你，談談開源的本質。這週有一則外流的消息說，政府裡的對中鷹派（China Hawks）想要點名羞辱 Airbnb 和 DoorDash，並告訴他們：如果你使用這些中國開源的東西——所謂開源，就是因為任何人都可以貢獻。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2089s" target="_blank" rel="noopener noreferrer">34:49</a> 這些專案有美國的貢獻者。也有法國的貢獻者。這是開源的。任何人都可以做出貢獻。任何人都可以用 VPN 建一個匿名帳號然後貢獻。誰知道是誰貢獻的？但我們確實知道每一行程式碼。所以內部某些人把一個點名羞辱行動洩漏出來，說：天啊，如果你在用開源，我們要讓你把它放在網站上羞辱你。這有點瘋狂。而且也行不通。用開源其實是聰明的做法。所以請談談開源被框成問題這件事，而我想你和我大概看法一致，開源其實是解方。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2128s" target="_blank" rel="noopener noreferrer">35:28</a> 對。那我們來談談，因為這是個熱門話題，而且先建立個基準，市面上有開放權重又開源的模型，也有一些是閉源但開放權重的。所以我們這裡談的很多，是操作權重來達到你想要的結果的能力。而我們從客戶那裡聽到的——我們 Fortune 500 大部分都是我們的客戶。他們基本上在說——你們在節目上也談了很久——token maxing（盡量用 token）已經結束了。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2158s" target="_blank" rel="noopener noreferrer">35:58</a> 基本上他們想要第一，把成本降到最低，第二，他們在找 AI 主權。他們在尋求資料主權。基本上他們的做法是，我們要自己跑自己的模型。他們其實很想用美國的模型，但非美國的模型裡也有很多真的非常好。我們可以討論那些。他們打算使用那些模型。他們會試著在那些模型周圍加護欄，所以他們，你知道，再說一次，那裡可能有一些暴露，而且你不太確定模型裡是不是有某個祕密詞可以啟動什麼東西。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2196s" target="_blank" rel="noopener noreferrer">36:36</a> 但任何做不到的事，他們就會用模型路由送到前沿模型。這就是，回到你那些關於前沿 token 與開放權重 token 的圖表，以及情況在過去這——你知道—— 沒錯。兩個月來是怎麼來回翻轉的。對，這某種程度上是暗 token（dark tokens）。你看不到它們，因為它們跑在人們自己的伺服器上。可能是在本機電腦上。它們沒有計量。很難知道用了多少。網路上有一些路由器和一些中介能告訴我們，顯示這是一個趨勢，</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2228s" target="_blank" rel="noopener noreferrer">37:08</a> 但趨勢是大多數 token 會是開源的，而大多數有變現的 token，依定義會是前沿實驗室的。大家很難、很難理解這兩件事。沒錯。沒錯。所以我們現在看到的是，企業說他們要用某個開源、開放權重的模型，他們會對它做後訓練、打造屬於自己的版本，你知道，這就等同於 Linux 當年做的事。就是你有一個 Linux 版本，如果你想要，就 fork 出來做你自己的，然後，</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2258s" target="_blank" rel="noopener noreferrer">37:38</a> 依授權而定，你可能得貢獻回去，或者如果是 BSD，你可能直接用就好，但大家就是會建立自己的模型，用自己的 GPU 跑，或是在本機上用。而且我想，你知道，一年後我們再回到這裡。希望不用等到一年才聊，但當我們看看本機 AI 會被用到什麼程度時，我認為會爆表，因為這——而且這一切又跟這類開源、開放權重模型連在一起，因為如果你看現在的限制，電力和運算資源，你知道，GPU，是限制。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2295s" target="_blank" rel="noopener noreferrer">38:15</a> 我上次查的時候，全球還有非常多插著電、運作得好好的系統，而當你看使用率，包括 NPU 和 CPU，幾乎等於沒有，對吧？所以會有很多推論在系統上進行，然後人們會再路由出去，你知道，到前沿模型，而且你知道，那裡有一大堆資安問題要處理，但整個概念是，精靈已經跑出瓶子了，我們基本上必須認清，我們得同時與這些前沿模型和開放模型合作，而且這對生態系有好處。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2329s" target="_blank" rel="noopener noreferrer">38:49</a> 這對生態系有好處。對，你和我在這些本機模型上看法非常一致，而且這對我們的產業來說很有意思。你總是看得出一個人在替自己的利益說話，就是當他貶低在——比方說—— Apple Silicon 或 NVIDIA 的本機模型，或是 Microsoft 現在也和 NVIDIA、AMD 合作進入這塊的時候。Lisa 剛展示了一些本機的東西。我訂了——我是說，各位，我不想告訴你們，但你可以花 12,000 到 20,000 美元訂到相當於 10 年前最強伺服器的東西，</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2363s" target="_blank" rel="noopener noreferrer">39:23</a> 取決於你加多少 RAM，而且是從 Apple 訂。而你和我剛入行的時候，你可以買一台 PC XT、AT 之類的，1980 年要花 4,000 或 5,000 美元。換成今天的幣值是一樣的金額，15,000 美元。組織裡的每個人桌上都可以有一台這種機器。我預測他們會有。然後你就有了 AI 主權。對員工來說，你 90% 的工作都可以在本機完成。這對前沿模型會有什麼影響？我總是看得出誰投資了前沿模型公司，你跟他們解釋這件事，他們會說這不可能發生。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2397s" target="_blank" rel="noopener noreferrer">39:57</a> 而你就會想說—— 你知道有趣的是什麼嗎？我桌上有兩台 512 GB 的 Mac Studio，等我回家。喔，真的嗎？你的到了？嗯，對。太棒了。你要把它們疊在一起嗎？你要在上面跑 Exo Labs，然後放手去玩？全部都用。事實上我有兩台 DGX Spark 串在一起，我們會把全部一起用 對。做推論、訓練之類的。但這真的很好玩。但你的重點，你說得完全對，就是你可以用這些 Studio 做什麼。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2427s" target="_blank" rel="noopener noreferrer">40:27</a> 順帶一提，我認為 Apple 會做得非常好。我是說，我認為他們在這方面會做得非常好。對我來說，這對他們會是很好的機會，一項投資——我真的 買了這檔股票，而我想，John Ternus 是工程師。所以我們從 Tim Cook——願上帝保佑他，祝他退休愉快——但他是一位供應鏈出身的人。現在那裡有一位工程師，他完全清楚這個機會就在眼前，還有 AI 主權、你桌面上的隱私。我的天，這可能會改變一切。這些 10,000 到 20,000 美元的 Mac Studio 利潤率是多少？</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2459s" target="_blank" rel="noopener noreferrer">40:59</a> 它們不便宜。順帶一提，他也是個車迷。所以有很多可以——噢，我不知道 這件事。好，那我們有很多可以聊的了。對。對。我在 Formula One 比賽碰到他，所以我們聊了車和本機 AI。總之，我認為這是個很好的機會，但重點是，如果會走向本機，它會為大家打開一個非常、非常大的機會，讓他們建立自己的東西、開發自己的東西，並圍繞它建立生態系。而那才是真正令人興奮的部分。從資安的角度，圍繞它有很多事要做，但這就是科技這麼令人興奮的原因，</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2493s" target="_blank" rel="noopener noreferrer">41:33</a> 而且我認為你可以解決很多這類容量限制，如果你現在把推論 帶到邊緣，然後再運用雲端的容量。前沿模型永遠都會有，而且它們永遠都會領先。但天啊，就現在在本機上能做的事來說，真是不可思議。對一般在試算表裡工作、想建立財務模型，或寫些文字、做 PowerPoint 簡報的知識工作者來說，綽綽有餘。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2524s" target="_blank" rel="noopener noreferrer">42:04</a> 沒錯。對我來說，那就是這個巨大的機會。你和我 10 個月前在 Davos 也聊過。嗯，今年我會在那裡再見到你。Besties 要來了。一直有人問，我們能不能讓 Besties 去那裡？看起來四位 Besties 都會去 Davos。我們上次在那裡玩得很開心。但你知道，要讓他們去那裡很難。所以這個週末我在 Vegas 的 F1，我們有三、四位 Besties。所以我們會全員到齊，核心四人。所以我們會玩得很開心，但我們聊的時候，你說了一句讓我印象很深的話，我想你的原話是：能登入，何必闖入？</p>
+<h2 id="sec-6">章節 6：駭客不闖入，他們直接登入（42:38）</h2>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2558s" target="_blank" rel="noopener noreferrer">42:38</a> 能登入，何必闖入？現在想想釣魚。你想想魚叉式釣魚、釣魚，你知道的，他們會寄給你：嘿，請在這裡登入。我們剛——每個人都要發獎金了。就像 James Dolan 真的［笑聲］對 Madison Square Garden 員工做過一次釣魚測試，說什麼嘿我們贏得總冠軍了，我們要辦派對之類的，你將會拿到紀念戒指或夾克，請點擊這裡。當然，組織裡有 30% 的人在受過釣魚訓練之後，心想：噢，我要拿到戒指了，他們超興奮。他們點了下去，現在全都被拉去參加一場研討會，再學一次不要點信箱裡的連結等等。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2595s" target="_blank" rel="noopener noreferrer">43:15</a> 魚叉式釣魚是指針對特定個人，像是：嘿 George，這是你那件特定事情的門票；然後還有透過簡訊和電話的釣魚，進到你的 SMS 裡。AI 對這有什麼影響？因為我現在得——我是好幾家創投公司的有限合夥人（LP），我們自己的公司裡也有 LP。大家開始傳訊息給我，說：順帶一提，我們絕不會打電話給身為我們基金 LP 的你，在電話裡跟你要這類資訊。而且當我們要聯絡時，有一套新流程。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2627s" target="_blank" rel="noopener noreferrer">43:47</a> 我們會寄電子郵件給你，你再打這支電話號碼給我們，我們會掛斷，然後回撥給你，你知道的，就是多層的人為因素防禦。所以我們來談談這項技術中的人為因素。你——我聽說有人在某個加密貨幣的案子裡這麼做，他們在 Zoom 上做出 George 或我的替身去跟某人通話，讓對方交出東西，用的是虛擬人像（avatar），而且我相信這些已經開始跨越恐怖谷了。那就談談這個攻擊向量吧，你們有在處理嗎？防禦方式是什麼？還是說這比較像科幻，而不是現實？</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2661s" target="_blank" rel="noopener noreferrer">44:21</a> 我把這個拆成兩部分來講。我是說可以談的很多，但我們想一下，登入這一塊，對比可能是深偽那一塊。那我先從你的觀點說起：登入確實比真的闖入容易。這裡有幾個部分。第一，釣取憑證仍然很容易。而且有了 AI，你可以做出一場很驚人的攻擊行動。現在全部都自動化了。嗯。現在要記住的是，有人會說：可是我有多因素驗證。我不只有密碼，還有另一樣東西要用來驗證。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2695s" target="_blank" rel="noopener noreferrer">44:55</a> 那很好。你現在面臨的挑戰是，這些攻擊者實際上會攔截你的憑證，但更重要的是，他們會偷走 session token。所以你想想看，比如你使用 Outlook 或 Gmail 時，其實都一樣，隨便挑個網站，你驗證過後，它不會在你每次看郵件時都要求你重新驗證。它有個 session。你點了那個「30 天」的按鈕，或是「信任這台電腦」，現在我們就不用登入、再做雙因素，也不用承受雙因素疲勞帶來的倦怠，那確實是有的事。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2729s" target="_blank" rel="noopener noreferrer">45:29</a> 沒錯。所以本質上有個 token，在幕後就像你的 passkey，說：嘿，我是 J-Cal，直接讓我看我的郵件吧。對。對手會竊取那個 session token。所以接下來 30 天都已經是驗證過的狀態，他們就可以直接進去了。沒錯。這通常就是這類商業電子郵件詐騙的運作方式。接著他們會進入你的 Outlook 信箱。然後他們會建立自動規則，如果你有匯款之類的信，他們就會把這些信放進你永遠看不到的資料夾。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2767s" target="_blank" rel="noopener noreferrer">46:07</a> 然後他們就開始跟目標溝通。哇。所以，這一切都—— 很精密。對，而且你完全看不到，對吧？所以這就是我們看到的。這個的下一步演進，就是北韓人在做的事。而且再說一次，就像是：我何必闖入，直接讓人被錄用、拿到他們的筆電就好。所以這是—— 等等，你得解釋一下我們在談的是什麼，因為你跟我知道這件事，但大眾並不理解北韓人應徵工作、獲得聘用、</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2803s" target="_blank" rel="noopener noreferrer">46:43</a> 然後把筆電寄到假地址的概念，而且 再從北韓用 VPN 連進去；就像某個女子，被抓到她家裡有大概 80 台筆電，是給這些工人用的。順便一提。那是在 德州。好，偉大的德州。來了。我們來說明一下這裡的背景。這實在太瘋狂了。這件事。我想我們幾年前其實是最早公開談這件事的其中之一。當時我們其實正在研發一些新演算法。在內部它被稱為 Signal，我們本質上是想把訊號從雜訊中分離出來。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2837s" target="_blank" rel="noopener noreferrer">47:17</a> 所以在 CrowdStrike 這種規模下，你可以想像，會發生非常多事情。而且總會有這些微小的訊號，是你絕對不想錯過的。所以我們做了這個。其中一部分，我們在全面測試時，心想：這真的很怪。比如：為什麼這些遠端鍵盤滑鼠 Pi 裝置到處都在連線？這真的很奇怪。當我們深入查之後，我們心想：好，我們其實——我們有一個情報團隊，他們查了一輪，說：我們認為這是北韓，而且我們認為他們是——你知道的——員工。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2871s" target="_blank" rel="noopener noreferrer">47:51</a> 於是我們把這一切攤開來，然後我們的人來找我說：好，George，我們想聯絡這位特定客戶，但我們必須告訴他們，他們的員工可能不是他們的員工。你可以想像，這不是件容易的事，對吧？這不像是在說：嘿，這可能是惡意軟體，也可能不是惡意軟體。你基本上是在說：Bob 不是真正的 Bob。所以我說：聽著，我們就把發現的東西帶去給那些客戶，告訴他們我們怎麼想。我們可能是錯的，但還是告訴他們。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2902s" target="_blank" rel="noopener noreferrer">48:22</a> 前 40 次通知，我們都完全說中。而他們的反應都是：我們從未見過、從未聽說過，對此完全一無所知。現在這已經是一整個產業了，北韓在拿工作——我有一個很棒的故事——就像你說的，拿到工作，他們讓人頭把筆電寄到筆電農場，然後連進去，接著他們以團隊的方式在幕後工作，但他們也能存取這些系統。我關於這件事的最後一個故事是，我們跟一家公司合作，通知他們有問題，然後我們去找了負責錄用的主管，問：你有見過這個人嗎？</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2937s" target="_blank" rel="noopener noreferrer">48:57</a> 他們說：沒有，他們面試時沒開鏡頭。我們從來 噢。沒當面見過他們。我們說：好，那你們有個問題，是北韓。人資部門的人說：嘿，我們要把他們開除。然後他們說：我們真的非得開除他們不可嗎？團隊裡就屬他們工作表現最棒。我是說，大家都在拚命找人才。而且我們現在是有生之年失業率最低的時期。呃，這真是自己搬石頭砸自己的腳。最精彩的是，他們有這位 IT 員工，北韓人等等。其中一家公司揭穿他的方式是，他們說——我不確定他們具體說了什麼——你能不能說一句「Kim Jong Un 是隻大肥豬」之類的話？</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=2971s" target="_blank" rel="noopener noreferrer">49:31</a> 那是我們做的。我們—— 那是你們幹的？對，其實是我們的情報人員，他叫 Adam。他負責我們的反制對手（counter adversary）組織。基本上是他叫我們合作的那位客戶去說那句話的。是啊。當然，如果你身在北韓，這些大概是你不會想被鏡頭錄下來的話。Kim Jong Un 對這個有點敏感，呃，對，我不認為 Ozempic 已經傳到北韓總統那邊了。我對這一切的預測——呃，抱歉，又把訪談重新開始了。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=3002s" target="_blank" rel="noopener noreferrer">50:02</a> 我就只想問你一個問題。如果所有這些程式碼都由機器重寫，脆弱程度會低很多。是否存在完美運作的程式碼，或是極度安全的程式碼概念，讓我們在一兩年後坐在這裡時能說：嘿，大家都認真看待這件事，弱點數量大幅下降，還是說這永遠都會像《Mad Magazine》裡的諜對諜，局勢只會不斷升級？有沒有哪種情況是好人贏，你知道的，贏得很徹底？</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=3038s" target="_blank" rel="noopener noreferrer">50:38</a> 這是個好問題，我其實也很常用諜對諜這個比喻。我認為是你描述的後者，因為——這點很重要——即使零個弱點，我們到處都是完美的程式碼，就算全世界都是完美的程式碼，你還是會有入侵事件。我想很多人看待這件事時會覺得：好，我們只要搶著修補所有東西，就沒事了。事實並非如此。我們應該修補。我們應該把問題清理乾淨。我們應該提高攻擊難度。很好，但你還是會碰到驗證、身分這些方面的問題，還有其他會發生的事。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=3068s" target="_blank" rel="noopener noreferrer">51:08</a> 所以你不會把它消除掉。這代表，從 AI 的角度來看，諜對諜就是紅隊與藍隊的循環，你的攻擊型 AI 必須一直跟你藍隊的防禦型 AI 對打，找出其中的模式與缺口，這樣你就能把這些全部封掉。讓這類模型彼此對抗，會是很重要的一環，這樣我們才能提供客戶最好等級的保護。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=3099s" target="_blank" rel="noopener noreferrer">51:39</a> 企業主動發動攻擊合法嗎？國家級行為者想做什麼就做，而且他們確實在做，但如果我經營一家企業，發現這些北韓人已經滲透進來，我可不可以反過來入侵他們？這裡有沒有某種攻擊能力，最終會成為其中一部分？關於這一點已經有一些討論。在美國要能做到這點，我認為是屬於 Title 50 的範疇，只有政府才擁有這項權力，對吧？</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=3131s" target="_blank" rel="noopener noreferrer">52:11</a> 懂了。所以也許他們會把範圍擴大，這方面也有一些討論。我心裡沒有什麼真正具體的東西。但我認為最好的做法是有很強的防禦，嗯。AI 與超級智慧，將會是我們提供那種等級保護的未來方式。然後顯然，如果出了問題，就跟執法機關合作。而且我總是告訴各家公司，尤其是大型企業，當你想打電話求助朋友時，你得先有朋友才行，對吧？</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=3163s" target="_blank" rel="noopener noreferrer">52:43</a> 你應該要知道你當地 FBI 辦事處的探員是誰。你應該要認識這些人，因為你第一次打電話給他們，不應該是等到你出事的時候，對吧？我認為這非常重要。好的，聽我說。George Kurtz，CrowdStrike，第二次受訪。真的很感謝你，就算沒有更早碰面，我們也會在 Davos 見。感謝大家收看這次的 All-In 訪談。下次見。我全押了。</p>
+<p><a href="https://www.youtube.com/watch?v=o6KIjtkRdOI&amp;t=3202s" target="_blank" rel="noopener noreferrer">53:22</a> ［音樂］我全押了。</p>
+</article></main>
+<footer>
+<p>本頁為非官方翻譯，由 AI 模型翻譯與審查，未經人工逐句校對；英文底稿是 YouTube 機器字幕，經 AI 依音訊校對，不等於人工對照原音。影片版權屬原權利人。另見：<a href="index.html">深度導讀</a>、<a href="player.html">字幕同步播放器</a>。</p>
+</footer>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片放大檢視"><button type="button" aria-label="關閉放大檢視">關閉（Esc）</button><img src="" alt=""></div>
+<script>
+(function(){
+  var box=document.getElementById('lightbox'), big=box.querySelector('img'), btn=box.querySelector('button'), last=null;
+  function open(img){last=img;big.src=img.currentSrc||img.src;big.alt=img.alt;box.classList.add('is-open');btn.focus();}
+  function close(){box.classList.remove('is-open');big.removeAttribute('src');if(last){last.focus();}}
+  document.querySelectorAll('figure img').forEach(function(img){
+    img.addEventListener('click',function(){open(img);});
+    img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(img);}});
+  });
+  box.addEventListener('click',function(e){if(e.target===box||e.target===btn){close();}});
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('is-open'))return;
+    if(e.key==='Escape'){close();}
+    if(e.key==='Tab'){e.preventDefault();btn.focus();}
+  });
+})();
+</script>
+</body>
+</html>

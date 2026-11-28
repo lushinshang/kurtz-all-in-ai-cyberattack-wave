@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 960" width="540" height="960" role="img" font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif">
+<title>偷走 session token 就不必再驗證（示意）</title>
+<desc>依 Kurtz 說法畫的概念示意。上排正常登入：輸入密碼、通過多因素驗證、網站發出通行證（session token）、之後不必再驗證。下排通行證被偷之後：對手拿著同一張通行證，跳過密碼與多因素驗證，在信箱建立規則，把匯款信藏起來。</desc>
+<rect width="540" height="960" fill="#f9f7f4" data-ignore="1"/>
+<rect x="24" y="24" width="492" height="484" rx="18" fill="#fffdfa" stroke="#ddd4c6" stroke-width="2"/>
+<text x="48" y="80" font-size="28" fill="#2c5a80" font-weight="700">正常登入</text>
+<rect x="48" y="104" width="444" height="72" rx="14" fill="#e3ecf3" stroke="#2c5a80" stroke-width="2.5"/>
+<text x="270.0" y="148.4" font-size="24" fill="#1f2430" font-weight="700" text-anchor="middle">密碼</text>
+<line x1="270.0" y1="178.0" x2="270.0" y2="195.0" stroke="#5c6370" stroke-width="3" stroke-linecap="round"/>
+<path d="M270.0 206.0 L263.0 195.0 L277.0 195.0 Z" fill="#5c6370"/>
+<rect x="48" y="208" width="444" height="72" rx="14" fill="#e3ecf3" stroke="#2c5a80" stroke-width="2.5"/>
+<text x="270.0" y="252.4" font-size="24" fill="#1f2430" font-weight="700" text-anchor="middle">多因素驗證</text>
+<line x1="270.0" y1="282.0" x2="270.0" y2="299.0" stroke="#5c6370" stroke-width="3" stroke-linecap="round"/>
+<path d="M270.0 310.0 L263.0 299.0 L277.0 299.0 Z" fill="#5c6370"/>
+<rect x="48" y="312" width="444" height="72" rx="14" fill="#e3ecf3" stroke="#2c5a80" stroke-width="2.5"/>
+<text x="270.0" y="355.7" font-size="22" fill="#1f2430" font-weight="700" text-anchor="middle">網站發出通行證（session token）</text>
+<line x1="270.0" y1="386.0" x2="270.0" y2="403.0" stroke="#5c6370" stroke-width="3" stroke-linecap="round"/>
+<path d="M270.0 414.0 L263.0 403.0 L277.0 403.0 Z" fill="#5c6370"/>
+<rect x="48" y="416" width="444" height="72" rx="14" fill="#e3ecf3" stroke="#2c5a80" stroke-width="2.5"/>
+<text x="270.0" y="460.4" font-size="24" fill="#1f2430" font-weight="700" text-anchor="middle">之後不必再驗證</text>
+<rect x="24" y="536" width="492" height="380" rx="18" fill="#f6e3e0" stroke="#b23a2e" stroke-width="2"/>
+<text x="48" y="592" font-size="28" fill="#b23a2e" font-weight="700">通行證被偷之後</text>
+<rect x="48" y="620" width="444" height="72" rx="14" fill="#f9f7f4" stroke="#b23a2e" stroke-width="2.5"/>
+<text x="270.0" y="664.4" font-size="24" fill="#1f2430" font-weight="700" text-anchor="middle">對手拿著同一張通行證</text>
+<line x1="270.0" y1="694.0" x2="270.0" y2="711.0" stroke="#b23a2e" stroke-width="3" stroke-linecap="round"/>
+<path d="M270.0 722.0 L263.0 711.0 L277.0 711.0 Z" fill="#b23a2e"/>
+<rect x="48" y="724" width="444" height="72" rx="14" fill="#f9f7f4" stroke="#b23a2e" stroke-width="2.5" stroke-dasharray="9 6"/>
+<text x="270.0" y="768.4" font-size="24" fill="#1f2430" font-weight="700" text-anchor="middle">跳過密碼與多因素驗證</text>
+<line x1="270.0" y1="798.0" x2="270.0" y2="815.0" stroke="#b23a2e" stroke-width="3" stroke-linecap="round"/>
+<path d="M270.0 826.0 L263.0 815.0 L277.0 815.0 Z" fill="#b23a2e"/>
+<rect x="48" y="828" width="444" height="72" rx="14" fill="#f9f7f4" stroke="#b23a2e" stroke-width="2.5"/>
+<text x="270.0" y="872.4" font-size="24" fill="#1f2430" font-weight="700" text-anchor="middle">建立規則，把匯款信藏起來</text>
+</svg>
